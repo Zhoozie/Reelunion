@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+
+  /* 深蓝黑基底 */
+  --color-night-950: #04070f;
+  --color-night-900: #070d1a;
+  --color-night-800: #0c1527;
+  --color-night-700: #132038;
+  --color-night-600: #1c2e4d;
+
+  /* 暖金点缀 */
+  --color-gold-100: #fff4de;
+  --color-gold-200: #ffe3b6;
+  --color-gold-300: #f9d08c;
+  --color-gold-400: #f2b866;
+  --color-gold-500: #e3a04a;
+  --color-gold-600: #c78433;
+
+  /* 中性文字 */
+  --color-cream-100: #f7f2e8;
+  --color-cream-300: #d6d0c2;
+  --color-cream-400: #9aa4b6;
+  --color-cream-500: #7c879b;
+
+  /* 丝绒座椅红 */
+  --color-velvet-900: #2a0a12;
+  --color-velvet-800: #4a1019;
+  --color-velvet-700: #6b1621;
+
+  --animate-toast-in: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-menu-in: menu-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100svh;
+    background-color: var(--color-night-950);
+    color: var(--color-cream-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+}
+
+/* ---------- 影院背景装饰（纯静态，不参与动画） ---------- */
+
+.cinema-beam {
+  clip-path: polygon(46.5% 0, 53.5% 0, 92% 100%, 8% 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 228, 180, 0.24),
+    rgba(255, 228, 180, 0.05) 46%,
+    rgba(255, 228, 180, 0) 84%
+  );
+  filter: blur(22px);
+  mix-blend-mode: screen;
+}
+
+.cinema-beam-soft {
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(112, 160, 246, 0.16),
+    rgba(112, 160, 246, 0) 72%
+  );
+  filter: blur(40px);
+  mix-blend-mode: screen;
+}
+
+.cinema-curtain {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(86, 20, 32, 0.9) 0px,
+    rgba(40, 9, 17, 0.94) 13px,
+    rgba(104, 26, 39, 0.82) 26px,
+    rgba(44, 10, 18, 0.94) 40px
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92),
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92),
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 96%
+  );
+  filter: blur(0.5px);
+}
+
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.08;
+}
+
+/* ---------- 观影房间播放器进度条 ---------- */
+
+.video-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-gold-400) 0%,
+    var(--color-gold-400) var(--progress, 0%),
+    rgba(255, 255, 255, 0.22) var(--progress, 0%),
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.video-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.video-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-gold-300);
+  border: 2px solid #fff4de;
+  box-shadow: 0 0 10px rgba(242, 184, 102, 0.7);
+}
+
+.video-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-gold-300);
+  border: 2px solid #fff4de;
+  box-shadow: 0 0 10px rgba(242, 184, 102, 0.7);
+}
+
+.video-range:focus-visible {
+  box-shadow: 0 0 0 2px rgba(242, 184, 102, 0.55);
+}
+
+/* 聊天与成员列表的细滚动条 */
+.room-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 184, 102, 0.25) transparent;
+}
+
+.room-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.room-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(242, 184, 102, 0.25);
+}
+
+/* 播放列表当前视频的柔和金色呼吸光效 */
+@keyframes playlist-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(242, 184, 102, 0.35),
+      0 0 10px -2px rgba(242, 184, 102, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(242, 184, 102, 0.65),
+      0 0 16px 0 rgba(242, 184, 102, 0.42);
+  }
+}
+
+.playlist-current-glow {
+  animation: playlist-glow 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playlist-current-glow {
+    animation: none;
+  }
+}
