@@ -3,7 +3,10 @@ import { ToastRegion } from './components/ToastRegion';
 import { useGuestIdentity } from './hooks/useGuestIdentity';
 import { navigate, useRoute } from './hooks/useRouter';
 import { useToast } from './hooks/useToast';
+import { AboutPage } from './pages/AboutPage';
 import { CreateRoomPage } from './pages/CreateRoomPage';
+import { FAQPage } from './pages/FAQ/FAQPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { HomePage } from './pages/HomePage';
 import { JoinRoomPage } from './pages/JoinRoomPage';
 import { RoomPage } from './pages/RoomPage';
@@ -31,6 +34,39 @@ function App() {
 
   return (
     <>
+      {route.name === 'about' && (
+        <AboutPage
+          identity={identity}
+          onRename={rename}
+          onNotify={pushToast}
+          onNavigateHome={goHome}
+          onNavigateCreate={goCreateRoom}
+          onNavigateJoin={goJoinRoom}
+        />
+      )}
+
+      {route.name === 'privacy' && (
+        <PrivacyPage
+          identity={identity}
+          onRename={rename}
+          onNotify={pushToast}
+          onNavigateHome={goHome}
+          onNavigateCreate={goCreateRoom}
+          onNavigateJoin={goJoinRoom}
+        />
+      )}
+
+      {route.name === 'faq' && (
+        <FAQPage
+          identity={identity}
+          onRename={rename}
+          onNotify={pushToast}
+          onNavigateHome={goHome}
+          onNavigateCreate={goCreateRoom}
+          onNavigateJoin={goJoinRoom}
+        />
+      )}
+
       {route.name === 'create-room' && (
         <CreateRoomPage
           identity={identity}

@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import type { GuestIdentity } from '../lib/identity';
 import type { ToastType } from '../hooks/useToast';
 import { HomeIcon, JoinIcon, PlayIcon, ReelIcon } from './icons';
+import { LanguageMenu } from './LanguageMenu';
 import { UserMenu } from './UserMenu';
 
 export type NavKey = 'home' | 'create-room' | 'join-room';
@@ -31,12 +33,14 @@ export function AppNavbar({
   onRename,
   onNotify,
 }: AppNavbarProps) {
+  const { t } = useTranslation();
+
   return (
     <header className="fixed inset-x-0 top-0 z-30">
       <div className="border-b border-white/[0.06] bg-night-900/85 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:rounded-b-[22px]">
         <nav
           className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-7"
-          aria-label="主导航"
+          aria-label={t('nav.aria')}
         >
           <a
             href="/"
@@ -63,7 +67,7 @@ export function AppNavbar({
               className={`${navItemClass} ${active === 'home' ? activeItemClass : inactiveItemClass}`}
             >
               <HomeIcon className="h-[18px] w-[18px]" />
-              Home
+              {t('nav.home')}
             </a>
             <a
               href="/room/create"
@@ -75,7 +79,7 @@ export function AppNavbar({
               className={`${navItemClass} ${active === 'create-room' ? activeItemClass : inactiveItemClass}`}
             >
               <PlayIcon className="h-[18px] w-[18px]" />
-              Create Room
+              {t('nav.createRoom')}
             </a>
             <a
               href="/room/join"
@@ -87,11 +91,12 @@ export function AppNavbar({
               className={`${navItemClass} ${active === 'join-room' ? activeItemClass : inactiveItemClass}`}
             >
               <JoinIcon className="h-[18px] w-[18px]" />
-              Join Room
+              {t('nav.joinRoom')}
             </a>
           </div>
 
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <LanguageMenu />
             <UserMenu identity={identity} onRename={onRename} onNotify={onNotify} />
           </div>
         </nav>

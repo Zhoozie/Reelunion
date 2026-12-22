@@ -194,28 +194,3 @@
   border-radius: 999px;
   background: rgba(242, 184, 102, 0.25);
 }
-
-/* 播放列表当前视频的柔和金色呼吸光效 */
-@keyframes playlist-glow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgba(242, 184, 102, 0.35),
-      0 0 10px -2px rgba(242, 184, 102, 0.25);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(242, 184, 102, 0.65),
-      0 0 16px 0 rgba(242, 184, 102, 0.42);
-  }
-}
-
-.playlist-current-glow {
-  animation: playlist-glow 2.6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .playlist-current-glow {
-    animation: none;
-  }
-}

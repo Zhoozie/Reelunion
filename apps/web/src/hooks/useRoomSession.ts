@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
+  CHAT_MESSAGE_MAX_LENGTH,
+  ROOM_STORAGE_KEY,
   RoomError,
   addRoomVideo,
+  closeRoom,
+  getRoom,
   joinRoom,
   leaveRoom,
   removeRoomVideo,
@@ -15,14 +20,24 @@ import type { ToastType } from './useToast';
 
 export type SessionPhase = 'loading' | 'ready' | 'error';
 
+export interface RoomExitResult {
+  /** 房主主动关闭房间 */
+  closedRoom: boolean;
+  /** 所有成员离开后房间进入 Inactive，等待 30 分钟后自动清理 */
+  roomInactive?: boolean;
+  /** 房主退出且仍有成员时，新的房主昵称 */
+  newHostNickname?: string;
+}
+
 interface UseRoomSessionOptions {
   roomCode: string;
   identity: GuestIdentity;
   onNotify: (type: ToastType, message: string) => void;
-  onExited: (result: { closedRoom: boolean }) => void;
+  onExited: (result: RoomExitResult) => void;
 }
 
 export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRoomSessionOptions) {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<SessionPhase>('loading');
   const [room, setRoom] = useState<RoomSummary | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -49,7 +64,9 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
       } catch (error) {
         if (cancelled) return;
         setRoom(null);
-        setErrorMessage(error instanceof RoomError ? error.message : '网络连接失败，请重试');
+        setErrorMessage(
+          error instanceof RoomError ? error.message : 'room.toasts.joinFailed',
+        );
         setPhase('error');
       }
     };
@@ -66,18 +83,44 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
     setReloadToken((token) => token + 1);
   }, []);
 
+  /** 断线重连 / 其他标签页状态变化后重新拉取房间快照，恢复成员、聊天与播放状态 */
+  const refresh = useCallback(async () => {
+    try {
+      const updated = await getRoom(roomCode);
+      setRoom(updated);
+    } catch (error) {
+      if (error instanceof RoomError && error.code === 'ROOM_CLOSED') {
+        // 房间已关闭或已过期清理：同步展示错误页
+        setRoom(null);
+        setErrorMessage(error.message);
+        setPhase('error');
+      }
+      // 其他刷新失败保留当前房间数据，等待下一次重连
+    }
+  }, [roomCode]);
+
+  // 跨标签页同步：房主转移、房主关闭或房间过期时更新当前页面
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== ROOM_STORAGE_KEY) return;
+      void refresh();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [refresh]);
+
   const runRoomAction = useCallback(
-    async (action: () => Promise<RoomSummary>, fallbackMessage: string) => {
+    async (action: () => Promise<RoomSummary>, fallbackKey: string) => {
       try {
         const updated = await action();
         setRoom(updated);
         return true;
       } catch (error) {
-        onNotify('error', error instanceof RoomError ? error.message : fallbackMessage);
+        onNotify('error', t(error instanceof RoomError ? error.message : fallbackKey));
         return false;
       }
     },
-    [onNotify],
+    [onNotify, t],
   );
 
   const play = useCallback(
@@ -91,7 +134,7 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
             currentTime,
             duration,
           }),
-        '播放同步失败，请重试',
+        'room.toasts.playSyncFailed',
       );
     },
     [roomCode, identity.userId, runRoomAction],
@@ -108,7 +151,7 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
             currentTime,
             duration,
           }),
-        '暂停同步失败，请重试',
+        'room.toasts.pauseSyncFailed',
       );
     },
     [roomCode, identity.userId, runRoomAction],
@@ -126,14 +169,14 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
             currentTime,
             duration,
           }),
-        '播放同步失败，请重试',
+        'room.toasts.playSyncFailed',
       );
     },
     [room?.playback.status, roomCode, identity.userId, runRoomAction],
   );
 
   /**
-   * 添加 / 更换视频；成功返回 null，失败返回错误文案供弹窗内联展示
+   * 添加 / 更换视频；成功返回 null，失败返回错误文案 key 供弹窗内联展示
    * mode = 'add' 追加到播放列表，mode = 'replace' 替换列表中的指定视频（缺省为当前视频）
    */
   const addVideo = useCallback(
@@ -149,16 +192,14 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
         setRoom(updated);
         onNotify(
           'success',
-          mode === 'add'
-            ? '视频已添加到列表，房间成员将同步加载新视频'
-            : '视频已更新，房间成员将同步加载新视频',
+          mode === 'add' ? t('room.toasts.videoAdded') : t('room.toasts.videoReplaced'),
         );
         return null;
       } catch (error) {
-        return error instanceof RoomError ? error.message : '视频添加失败，请稍后重试';
+        return error instanceof RoomError ? error.message : 'room.toasts.videoAddFailed';
       }
     },
-    [roomCode, identity.userId, onNotify],
+    [roomCode, identity.userId, onNotify, t],
   );
 
   /** 切换播放列表中的视频（仅房主可操作） */
@@ -166,7 +207,7 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
     (index: number) => {
       void runRoomAction(
         () => selectRoomVideo({ roomCode, userId: identity.userId, index }),
-        '切换视频失败，请重试',
+        'room.toasts.videoSelectedFailed',
       );
     },
     [roomCode, identity.userId, runRoomAction],
@@ -178,13 +219,13 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
       void runRoomAction(
         async () => {
           const updated = await removeRoomVideo({ roomCode, userId: identity.userId, index });
-          onNotify('success', '视频已从播放列表移除');
+          onNotify('success', t('room.toasts.videoRemoved'));
           return updated;
         },
-        '移除视频失败，请重试',
+        'room.toasts.videoRemoveFailed',
       );
     },
-    [roomCode, identity.userId, runRoomAction, onNotify],
+    [roomCode, identity.userId, runRoomAction, onNotify, t],
   );
 
   /** 发送聊天消息；成功返回 true，失败保留输入内容并提示 */
@@ -203,27 +244,53 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
         setRoom(updated);
         return true;
       } catch (error) {
-        onNotify('error', error instanceof RoomError ? error.message : '消息发送失败，请重试');
+        onNotify(
+          'error',
+          error instanceof RoomError
+            ? t(error.message, { max: CHAT_MESSAGE_MAX_LENGTH })
+            : t('room.toasts.messageSendFailed'),
+        );
         return false;
       }
     },
-    [roomCode, identity, onNotify],
+    [roomCode, identity, onNotify, t],
   );
 
   const leave = useCallback(async () => {
     try {
       const result = await leaveRoom({ roomCode, userId: identity.userId });
-      onExited({ closedRoom: result.closed });
+      onExited({
+        closedRoom: result.closed,
+        roomInactive: result.inactive,
+        newHostNickname: result.newHostNickname,
+      });
     } catch (error) {
-      onNotify('error', error instanceof RoomError ? error.message : '退出房间失败，请重试');
+      onNotify(
+        'error',
+        error instanceof RoomError ? t(error.message) : t('room.toasts.leaveFailed'),
+      );
     }
-  }, [roomCode, identity.userId, onExited, onNotify]);
+  }, [roomCode, identity.userId, onExited, onNotify, t]);
+
+  /** 房主主动关闭房间：立即关闭并清理临时运行数据 */
+  const closeRoomNow = useCallback(async () => {
+    try {
+      await closeRoom({ roomCode, userId: identity.userId });
+      onExited({ closedRoom: true });
+    } catch (error) {
+      onNotify(
+        'error',
+        error instanceof RoomError ? t(error.message) : t('room.toasts.closeRoomFailed'),
+      );
+    }
+  }, [roomCode, identity.userId, onExited, onNotify, t]);
 
   return {
     phase,
     room,
     errorMessage,
     retry,
+    refresh,
     play,
     pause,
     seek,
@@ -232,5 +299,6 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
     removeVideo,
     sendMessage,
     leave,
+    closeRoom: closeRoomNow,
   };
 }

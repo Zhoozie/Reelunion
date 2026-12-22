@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ToastType } from '../../hooks/useToast';
 import type { RoomSummary } from '../../lib/room';
 import { VideoInfo } from './VideoInfo';
@@ -69,9 +70,9 @@ export function RoomStage({
   onRemoveVideo,
   onNotify,
 }: RoomStageProps) {
+  const { t } = useTranslation();
   const { video, playback } = room;
   const isDemo = Boolean(video?.isDemo);
-  const playing = playback.status === 'playing';
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const playbackRef = useRef(playback);
@@ -109,8 +110,9 @@ export function RoomStage({
   const onlineCount = room.members.filter((member) => member.status === 'online').length;
   const addedByName = video
     ? video.addedBy === currentUserId
-      ? 'You'
-      : (room.members.find((member) => member.userId === video.addedBy)?.nickname ?? 'Host')
+      ? t('common.you')
+      : (room.members.find((member) => member.userId === video.addedBy)?.nickname ??
+        t('common.host'))
     : '';
   const infoDuration = video
     ? video.isDemo
@@ -227,7 +229,7 @@ export function RoomStage({
   const handleSync = () => {
     calibrateLocalPlayer();
     setSyncSignal((value) => value + 1);
-    onNotify('success', '已同步到最新播放进度');
+    onNotify('success', t('room.toasts.synced'));
   };
 
   const handleTogglePlay = () => {
@@ -243,7 +245,7 @@ export function RoomStage({
   return (
     <section
       className="flex min-w-0 flex-col gap-1"
-      aria-label="视频播放区"
+      aria-label={t('room.stage.aria')}
       data-stage-status={status}
       data-sync-state={syncState}
     >
@@ -283,9 +285,6 @@ export function RoomStage({
         members={room.members}
         currentUserId={currentUserId}
         isHost={isHost}
-        currentTime={currentTime}
-        totalDuration={infoDuration}
-        playing={playing}
         onAddVideo={onAddVideo}
         onChangeVideoAt={onChangeVideoAt}
         onPlayVideo={onPlayVideo}

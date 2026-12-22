@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppNavbar } from '../components/AppNavbar';
 import { CinemaBackdrop } from '../components/CinemaBackdrop';
 import { Hero } from '../components/Hero';
@@ -25,14 +26,15 @@ export function HomePage({
   onNavigateCreate,
   onNavigateJoin,
 }: HomePageProps) {
+  const { t } = useTranslation();
   const { joining, roomCode, joinError, setRoomCode, submitJoin } = useJoinRoom({
     identity,
     onNotify,
   });
 
   useEffect(() => {
-    document.title = 'Reelunion · Movies bring us together';
-  }, []);
+    document.title = t('meta.home');
+  }, [t]);
 
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip">

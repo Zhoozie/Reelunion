@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatTime } from '../../lib/format';
 import { getVideoFormat } from '../../lib/room';
 import type { RoomVideo } from '../../lib/room';
@@ -83,12 +84,14 @@ export function PlaybackControls({
   onPlaybackRateChange,
   onFitModeChange,
 }: PlaybackControlsProps) {
+  const { t } = useTranslation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
 
   const effectiveVolume = muted ? 0 : volume;
   const progress = totalDuration > 0 ? Math.min(100, (currentTime / totalDuration) * 100) : 0;
   const canSeek = isHost && totalDuration > 0;
+  const mutedLabel = muted || volume === 0 ? t('room.controls.unmute') : t('room.controls.mute');
 
   // 点击设置菜单外部或按 ESC 时关闭
   useEffect(() => {
@@ -118,8 +121,8 @@ export function PlaybackControls({
         value={Math.min(currentTime, totalDuration > 0 ? totalDuration : 1)}
         onChange={(event) => onSeek(Number(event.target.value))}
         disabled={!canSeek}
-        aria-label="播放进度"
-        title={isHost ? '拖动调整播放进度' : '仅房主可调整播放进度'}
+        aria-label={t('room.controls.progress')}
+        title={isHost ? t('room.controls.progressHostTitle') : t('room.controls.progressMemberTitle')}
         className="video-range mb-1.5 w-full"
         style={{ '--progress': `${progress}%` } as CSSProperties}
       />
@@ -132,8 +135,8 @@ export function PlaybackControls({
             <button
               type="button"
               onClick={onToggleMute}
-              aria-label={muted || volume === 0 ? '取消静音' : '静音'}
-              title={muted || volume === 0 ? '取消静音' : '静音'}
+              aria-label={mutedLabel}
+              title={mutedLabel}
               className={controlButtonClass}
             >
               {muted || volume === 0 ? (
@@ -149,7 +152,7 @@ export function PlaybackControls({
               step={0.05}
               value={effectiveVolume}
               onChange={(event) => onVolumeChange(Number(event.target.value))}
-              aria-label="音量"
+              aria-label={t('room.controls.volume')}
               className="video-range hidden w-16 sm:block sm:w-20"
               style={{ '--progress': `${effectiveVolume * 100}%` } as CSSProperties}
             />
@@ -169,8 +172,8 @@ export function PlaybackControls({
             type="button"
             onClick={onRewind10}
             disabled={!isHost || totalDuration <= 0}
-            aria-label="快退 10 秒"
-            title={isHost ? '快退 10 秒' : '仅房主可控制播放'}
+            aria-label={t('room.controls.rewind10')}
+            title={isHost ? t('room.controls.rewind10') : t('room.controls.hostOnly')}
             className={controlButtonClass}
           >
             <Rewind10Icon className="h-[18px] w-[18px]" />
@@ -181,8 +184,14 @@ export function PlaybackControls({
             type="button"
             onClick={onTogglePlay}
             disabled={!isHost}
-            aria-label={playing ? '暂停' : '播放'}
-            title={isHost ? (playing ? '暂停' : '播放') : '仅房主可控制播放'}
+            aria-label={playing ? t('room.controls.pause') : t('room.controls.play')}
+            title={
+              isHost
+                ? playing
+                  ? t('room.controls.pause')
+                  : t('room.controls.play')
+                : t('room.controls.hostOnly')
+            }
             className={`${controlButtonClass} text-white`}
           >
             {playing ? (
@@ -197,8 +206,8 @@ export function PlaybackControls({
             type="button"
             onClick={onForward10}
             disabled={!isHost || totalDuration <= 0}
-            aria-label="前进 10 秒"
-            title={isHost ? '前进 10 秒' : '仅房主可控制播放'}
+            aria-label={t('room.controls.forward10')}
+            title={isHost ? t('room.controls.forward10') : t('room.controls.hostOnly')}
             className={controlButtonClass}
           >
             <Forward10Icon className="h-[18px] w-[18px]" />
@@ -211,8 +220,8 @@ export function PlaybackControls({
           <button
             type="button"
             disabled
-            aria-label="字幕"
-            title="字幕功能暂未开放"
+            aria-label={t('room.controls.subtitles')}
+            title={t('room.controls.subtitlesTitle')}
             className={controlButtonClass}
           >
             <SubtitlesIcon className="h-[17px] w-[17px]" />
@@ -223,10 +232,10 @@ export function PlaybackControls({
             <button
               type="button"
               onClick={() => setSettingsOpen((value) => !value)}
-              aria-label="播放设置"
+              aria-label={t('room.controls.settings')}
               aria-expanded={settingsOpen}
               aria-haspopup="dialog"
-              title="播放设置"
+              title={t('room.controls.settings')}
               className={`${controlButtonClass} ${settingsOpen ? 'bg-white/10 text-gold-300' : ''}`}
             >
               <SettingsIcon className="h-[17px] w-[17px]" />
@@ -235,11 +244,11 @@ export function PlaybackControls({
             {settingsOpen && (
               <div
                 role="dialog"
-                aria-label="播放设置"
+                aria-label={t('room.controls.settings')}
                 className="animate-menu-in absolute bottom-full right-0 mb-2 w-48 rounded-xl border border-white/10 bg-[#0d1729]/95 p-2.5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.9)] backdrop-blur-md"
               >
                 <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cream-500">
-                  播放速度
+                  {t('room.controls.speed')}
                 </p>
                 <div className="mt-1.5 grid grid-cols-4 gap-1">
                   {PLAYBACK_RATES.map(({ value, label }) => {
@@ -262,7 +271,7 @@ export function PlaybackControls({
                 </div>
 
                 <p className="mt-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cream-500">
-                  画面适配
+                  {t('room.controls.fit')}
                 </p>
                 <div className="mt-1.5 grid grid-cols-2 gap-1">
                   {(['contain', 'cover'] as const).map((mode) => {
@@ -272,14 +281,16 @@ export function PlaybackControls({
                         key={mode}
                         type="button"
                         onClick={() => onFitModeChange(mode)}
-                        className={`flex h-6 items-center justify-center gap-1 rounded-md text-[10.5px] font-semibold capitalize transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
+                        className={`flex h-6 items-center justify-center gap-1 rounded-md text-[10.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
                           active
                             ? 'bg-gold-400/20 text-gold-200 ring-1 ring-gold-400/60'
                             : 'bg-white/[0.04] text-cream-300 hover:bg-white/[0.09] hover:text-white'
                         }`}
                       >
                         {active && <CheckIcon className="h-2.5 w-2.5" />}
-                        {mode}
+                        {mode === 'contain'
+                          ? t('room.controls.fitContain')
+                          : t('room.controls.fitCover')}
                       </button>
                     );
                   })}
@@ -288,7 +299,7 @@ export function PlaybackControls({
                 {video && (
                   <>
                     <p className="mt-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cream-500">
-                      播放来源
+                      {t('room.controls.source')}
                     </p>
                     <p className="mt-1 truncate px-1 text-[10.5px] text-cream-300" title={video.title}>
                       {video.title} · {getVideoFormat(video.url)}
@@ -297,7 +308,7 @@ export function PlaybackControls({
                 )}
 
                 <p className="mt-2 px-1 text-[9.5px] leading-relaxed text-cream-500">
-                  倍速与画面适配仅对当前设备生效
+                  {t('room.controls.localOnly')}
                 </p>
               </div>
             )}
@@ -308,13 +319,13 @@ export function PlaybackControls({
             type="button"
             onClick={onTogglePip}
             disabled={!pipSupported}
-            aria-label={pipActive ? '退出画中画' : '画中画'}
+            aria-label={pipActive ? t('room.controls.exitPip') : t('room.controls.pip')}
             title={
               pipSupported
                 ? pipActive
-                  ? '退出画中画'
-                  : '画中画'
-                : '当前视频源或浏览器不支持画中画'
+                  ? t('room.controls.exitPip')
+                  : t('room.controls.pip')
+                : t('room.controls.pipUnsupported')
             }
             className={`${controlButtonClass} ${pipActive ? 'text-gold-300' : ''}`}
           >
@@ -325,8 +336,8 @@ export function PlaybackControls({
           <button
             type="button"
             onClick={onToggleFullscreen}
-            aria-label={isFullscreen ? '退出全屏' : '全屏播放'}
-            title={isFullscreen ? '退出全屏' : '全屏播放'}
+            aria-label={isFullscreen ? t('room.controls.exitFullscreen') : t('room.controls.fullscreen')}
+            title={isFullscreen ? t('room.controls.exitFullscreen') : t('room.controls.fullscreen')}
             className={controlButtonClass}
           >
             <ExpandIcon className="h-[17px] w-[17px]" />

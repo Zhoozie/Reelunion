@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -28,6 +29,7 @@ export function RoomActions({
   onOpenJoinPage,
   onSubmitJoin,
 }: RoomActionsProps) {
+  const { t } = useTranslation();
   const joinInputRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -38,7 +40,7 @@ export function RoomActions({
   return (
     <section
       className="mt-[clamp(20px,5vh,44px)] flex w-full max-w-[300px] flex-col gap-4 sm:max-w-[640px] sm:flex-row sm:items-center sm:justify-center sm:gap-6"
-      aria-label="房间操作"
+      aria-label={t('home.actions.aria')}
     >
       {/* 入口一：创建房间（主按钮，进入创建房间页面） */}
       <button
@@ -51,10 +53,10 @@ export function RoomActions({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[19px] font-extrabold leading-tight tracking-tight">
-            Create a Room
+            {t('home.actions.createTitle')}
           </span>
           <span className="mt-0.5 block truncate text-xs font-medium text-[#6a4415]">
-            创建一个新的私人观影空间
+            {t('home.actions.createDesc')}
           </span>
         </span>
         <ArrowRightIcon className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
@@ -72,10 +74,10 @@ export function RoomActions({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[19px] font-extrabold leading-tight tracking-tight text-white">
-              Join a Room
+              {t('home.actions.joinTitle')}
             </span>
             <span className="mt-0.5 block text-xs font-medium text-cream-400">
-              输入房间号，与朋友一起观看
+              {t('home.actions.joinDesc')}
             </span>
           </span>
           <ArrowRightIcon className="h-5 w-5 shrink-0 text-cream-100/85 transition-transform duration-200 group-hover:translate-x-1" />
@@ -84,7 +86,7 @@ export function RoomActions({
         <form onSubmit={handleSubmit} className="mt-3.5" noValidate>
           <div className="flex items-center gap-2.5">
             <label htmlFor="room-code" className="sr-only">
-              房间号
+              {t('home.actions.roomCodeLabel')}
             </label>
             <div className="relative min-w-0 flex-1">
               <FilmIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gold-400" />
@@ -95,7 +97,7 @@ export function RoomActions({
                 type="text"
                 value={roomCode}
                 onChange={(event) => onRoomCodeChange(event.target.value)}
-                placeholder="Enter room code"
+                placeholder={t('home.actions.roomCodePlaceholder')}
                 maxLength={5}
                 autoComplete="off"
                 autoCapitalize="characters"
@@ -112,7 +114,7 @@ export function RoomActions({
               className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-linear-to-b from-gold-300 to-gold-500 px-5 text-sm font-bold text-[#231406] shadow-[0_10px_22px_-8px_rgba(242,184,102,0.65),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-night-900 disabled:cursor-wait disabled:opacity-70"
             >
               {joining && <Spinner className="h-3.5 w-3.5 animate-spin" />}
-              {joining ? 'Joining' : 'Join'}
+              {joining ? t('home.actions.joining') : t('home.actions.join')}
             </button>
           </div>
           {joinError && (
@@ -122,7 +124,7 @@ export function RoomActions({
               className="mt-2 flex items-center gap-1.5 text-xs text-[#ffa48f]"
             >
               <AlertIcon className="h-3.5 w-3.5 shrink-0" />
-              {joinError}
+              {t(joinError)}
             </p>
           )}
         </form>

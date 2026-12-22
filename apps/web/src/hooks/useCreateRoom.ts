@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DEFAULT_MAX_MEMBERS,
-  DEFAULT_ROOM_NAME,
+  ROOM_NAME_MAX_LENGTH,
   RoomError,
   createRoom,
   normalizeRoomName,
@@ -17,14 +18,17 @@ interface UseCreateRoomOptions {
 }
 
 export function useCreateRoom({ identity, onNotify }: UseCreateRoomOptions) {
-  const [roomName, setRoomName] = useState(DEFAULT_ROOM_NAME);
+  const { t } = useTranslation();
+  // 用户尚未手动修改房间名称时，默认名称跟随界面语言切换
+  const [roomNameInput, setRoomNameInput] = useState<string | null>(null);
+  const roomName = roomNameInput ?? t('create.roomNamePlaceholder');
   const [roomNameError, setRoomNameError] = useState<string | null>(null);
   const [maxMembers, setMaxMembers] = useState<number>(DEFAULT_MAX_MEMBERS);
   const [isPrivate, setIsPrivate] = useState(true);
   const [creating, setCreating] = useState(false);
 
   const handleRoomNameChange = useCallback((value: string) => {
-    setRoomName(value);
+    setRoomNameInput(value);
     setRoomNameError(null);
   }, []);
 
@@ -49,17 +53,19 @@ export function useCreateRoom({ identity, onNotify }: UseCreateRoomOptions) {
           avatarText: identity.avatar.text,
         },
       });
-      onNotify('success', `房间创建成功 · 房间号 ${room.roomCode}`);
+      onNotify('success', t('room.toasts.roomCreated', { code: room.roomCode }));
       navigate(`/room/${room.roomCode}`);
     } catch (error) {
       onNotify(
         'error',
-        error instanceof RoomError ? error.message : '创建房间失败，请稍后重试',
+        error instanceof RoomError
+          ? t(error.message, { max: ROOM_NAME_MAX_LENGTH })
+          : t('room.toasts.roomCreateFailed'),
       );
     } finally {
       setCreating(false);
     }
-  }, [creating, roomName, maxMembers, isPrivate, identity, onNotify]);
+  }, [creating, roomName, maxMembers, isPrivate, identity, onNotify, t]);
 
   return {
     roomName,

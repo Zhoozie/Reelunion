@@ -1,3 +1,5 @@
+import i18n from '../i18n';
+
 /** 播放时间格式化：不足 1 小时显示 MM:SS，超过 1 小时显示 HH:MM:SS */
 export function formatTime(totalSeconds: number): string {
   const safeSeconds = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
@@ -21,9 +23,13 @@ export function formatLongDuration(totalSeconds: number): string {
   const minutes = Math.floor((safeSeconds % 3600) / 60);
   const seconds = safeSeconds % 60;
 
-  if (hours > 0) return `${hours} h ${minutes} min`;
-  if (minutes > 0) return `${minutes} min ${seconds} sec`;
-  return `${seconds} sec`;
+  if (hours > 0) {
+    return i18n.t('format.duration.hm', { hours, minutes });
+  }
+  if (minutes > 0) {
+    return i18n.t('format.duration.ms', { minutes, seconds });
+  }
+  return i18n.t('format.duration.s', { seconds });
 }
 
 /** 播放列表条目时长：如 9:56 / 1:42:17，未知时长显示 --:-- */
@@ -43,7 +49,7 @@ export function formatShortDuration(totalSeconds: number): string {
 export function formatMessageTime(isoTime: string): string {
   const date = new Date(isoTime);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleTimeString('zh-CN', {
+  return date.toLocaleTimeString(i18n.language === 'en-US' ? 'en-US' : 'zh-CN', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,

@@ -2,12 +2,18 @@ import { useEffect, useState } from 'react';
 
 export type Route =
   | { name: 'home' }
+  | { name: 'about' }
+  | { name: 'privacy' }
+  | { name: 'faq' }
   | { name: 'create-room' }
   | { name: 'join-room' }
   | { name: 'room'; roomCode: string };
 
 /** 解析当前路径对应的页面，未匹配的路径回退到首页 */
 export function resolveRoute(pathname: string): Route {
+  if (pathname === '/about') return { name: 'about' };
+  if (pathname === '/privacy') return { name: 'privacy' };
+  if (pathname === '/faq') return { name: 'faq' };
   if (pathname === '/room/create') return { name: 'create-room' };
   if (pathname === '/room/join') return { name: 'join-room' };
 

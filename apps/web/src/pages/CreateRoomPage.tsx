@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppNavbar } from '../components/AppNavbar';
 import { CinemaBackdrop } from '../components/CinemaBackdrop';
 import { RoomPageHero } from '../components/RoomPageHero';
@@ -36,6 +37,7 @@ export function CreateRoomPage({
   onNavigateCreate,
   onNavigateJoin,
 }: CreateRoomPageProps) {
+  const { t } = useTranslation();
   const {
     roomName,
     roomNameError,
@@ -49,8 +51,8 @@ export function CreateRoomPage({
   } = useCreateRoom({ identity, onNotify });
 
   useEffect(() => {
-    document.title = 'Create a Room · Reelunion';
-  }, []);
+    document.title = t('meta.createRoom');
+  }, [t]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,9 +76,9 @@ export function CreateRoomPage({
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-[clamp(12px,2.5vh,32px)] pt-[clamp(76px,13vh,112px)]">
         {/* 页面标题区 */}
         <RoomPageHero
-          title="Create a Room"
-          tagline="Your movie night starts here."
-          subtitle="创建一个房间，邀请朋友一起观看电影。"
+          title={t('create.title')}
+          tagline={t('create.tagline')}
+          subtitle={t('create.subtitle')}
         />
 
         {/* 房间设置区 */}
@@ -90,8 +92,12 @@ export function CreateRoomPage({
               <ClapperIcon className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="text-[15px] font-bold leading-tight text-white">Room Settings</h2>
-              <p className="mt-0.5 text-[10.5px] text-cream-400">Set up your room details</p>
+              <h2 className="text-[15px] font-bold leading-tight text-white">
+                {t('create.settingsTitle')}
+              </h2>
+              <p className="mt-0.5 text-[10.5px] text-cream-400">
+                {t('create.settingsSubtitle')}
+              </p>
             </div>
           </div>
 
@@ -108,7 +114,7 @@ export function CreateRoomPage({
                 >
                   T
                 </span>
-                Room Name
+                {t('create.roomName')}
               </label>
               <input
                 id="room-name"
@@ -117,7 +123,7 @@ export function CreateRoomPage({
                 value={roomName}
                 onChange={(event) => handleRoomNameChange(event.target.value)}
                 maxLength={ROOM_NAME_MAX_LENGTH}
-                placeholder="My Movie Night"
+                placeholder={t('create.roomNamePlaceholder')}
                 autoComplete="off"
                 spellCheck={false}
                 aria-invalid={Boolean(roomNameError)}
@@ -131,7 +137,7 @@ export function CreateRoomPage({
                   className="mt-1 flex items-center gap-1.5 text-[10.5px] text-[#ffa48f]"
                 >
                   <AlertIcon className="h-3 w-3 shrink-0" />
-                  {roomNameError}
+                  {t(roomNameError, { max: ROOM_NAME_MAX_LENGTH })}
                 </p>
               ) : (
                 <p
@@ -139,7 +145,7 @@ export function CreateRoomPage({
                   className="mt-1 flex items-center gap-1.5 text-[10.5px] text-cream-500"
                 >
                   <InfoIcon className="h-3 w-3 shrink-0 text-gold-400/80" />
-                  Give your room a name.
+                  {t('create.roomNameHint')}
                 </p>
               )}
             </div>
@@ -151,7 +157,7 @@ export function CreateRoomPage({
                 className="flex items-center gap-2 text-[12.5px] font-semibold text-cream-100"
               >
                 <UsersIcon className="h-4 w-4 text-gold-400" />
-                Maximum Members
+                {t('create.maxMembers')}
               </label>
               <div className="relative mt-1">
                 <UsersIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream-400" />
@@ -164,7 +170,7 @@ export function CreateRoomPage({
                 >
                   {MEMBER_OPTIONS.map((count) => (
                     <option key={count} value={count} className="bg-night-800 text-cream-100">
-                      {count} people
+                      {t('create.peopleCount', { n: count })}
                     </option>
                   ))}
                 </select>
@@ -172,7 +178,7 @@ export function CreateRoomPage({
               </div>
               <p className="mt-1 flex items-center gap-1.5 text-[10.5px] text-cream-500">
                 <InfoIcon className="h-3 w-3 shrink-0 text-gold-400/80" />
-                包括房主在内的房间总人数。
+                {t('create.maxMembersHint')}
               </p>
             </div>
           </div>
@@ -186,12 +192,10 @@ export function CreateRoomPage({
             </span>
             <div className="min-w-0 flex-1">
               <p id="private-room-label" className="text-[13px] font-semibold text-white">
-                Private Room
+                {t('create.privateRoom')}
               </p>
               <p className="mt-0.5 text-[11px] text-cream-400">
-                {isPrivate
-                  ? 'Only through invitation or room code'
-                  : 'Public room — anyone with the room code can join'}
+                {isPrivate ? t('create.privateDesc') : t('create.publicDesc')}
               </p>
             </div>
             <button
@@ -226,7 +230,7 @@ export function CreateRoomPage({
             ) : (
               <PlusCircleIcon className="h-[22px] w-[22px]" />
             )}
-            {creating ? 'Creating Room…' : 'Create Room'}
+            {creating ? t('create.creating') : t('create.submit')}
           </button>
 
           {/* 返回首页 */}
@@ -237,7 +241,7 @@ export function CreateRoomPage({
               className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11.5px] font-medium text-cream-400 transition hover:text-cream-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               <ArrowLeftIcon className="h-3.5 w-3.5" />
-              Back to Home
+              {t('common.backToHome')}
             </button>
           </div>
         </form>

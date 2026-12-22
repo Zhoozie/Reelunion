@@ -1,3 +1,5 @@
+import i18n from '../i18n';
+
 /**
  * 房间相关操作（ROOM-01 ~ ROOM-14 / VIDEO-01 ~ VIDEO-11）
  *
@@ -60,6 +62,8 @@ export interface RoomSummary {
   members: RoomMember[];
   inviteUrl: string;
   createdAt: string;
+  /** 所有成员离开的时间；房间有人时始终为 null */
+  emptySince: string | null;
   /** 当前正在播放的视频；未添加视频时为 null */
   video: RoomVideo | null;
   /** 房间视频列表（按添加顺序），当前视频始终是列表中的一项 */
@@ -136,6 +140,16 @@ export interface LeaveRoomInput {
 
 export interface LeaveRoomResult {
   closed: boolean;
+  /** 所有成员离开后房间进入 Inactive（等待清理，过期前可重新加入） */
+  inactive?: boolean;
+  /** 房主退出且仍有成员时，新的房主信息 */
+  newHostId?: string;
+  newHostNickname?: string;
+}
+
+export interface CloseRoomInput {
+  roomCode: string;
+  userId: string;
 }
 
 export type RoomErrorCode =
@@ -146,6 +160,19 @@ export type RoomErrorCode =
   | 'FORBIDDEN'
   | 'INVALID_VIDEO'
   | 'INVALID_MESSAGE';
+
+/** 房间关闭原因：仅记录在安全日志中，用于审计与排查 */
+export type RoomCloseReason = 'host-closed' | 'empty-timeout' | 'max-lifetime';
+
+/** 关闭后的必要安全日志（不包含视频、聊天消息等临时运行数据） */
+export interface RoomAuditLogEntry {
+  roomCode: string;
+  createdAt: string;
+  closedAt: string;
+  reason: RoomCloseReason;
+  hostId: string;
+  lastMemberCount: number;
+}
 
 export class RoomError extends Error {
   readonly code: RoomErrorCode;
@@ -167,6 +194,11 @@ export const MEMBER_OPTIONS = [2, 3, 4, 5] as const;
 export const DEFAULT_MAX_MEMBERS = MAX_MEMBERS;
 export const CHAT_MESSAGE_MAX_LENGTH = 300;
 
+/** 空房间等待清理时间：所有成员离开后开始计算 30 分钟 */
+export const EMPTY_ROOM_TTL_MS = 30 * 60 * 1000;
+/** 房间最长生命周期：从创建开始计算 24 小时 */
+export const ROOM_MAX_LIFETIME_MS = 24 * 60 * 60 * 1000;
+
 /** 内置演示视频：在添加视频弹窗中通过「Try demo video」或 demo://frozen 添加，便于无真实视频源时体验 */
 export const DEMO_VIDEO_URL = 'demo://frozen';
 export const DEMO_VIDEO_META = {
@@ -179,8 +211,11 @@ export const DEMO_VIDEO_META = {
 // 去掉容易混淆的 I / O / 0 / 1，降低房间号输错概率
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_CODE_PATTERN = /^[A-Z0-9]{5}$/;
-const MOCK_STORAGE_KEY = 'reelunion.mock.rooms';
-const UNSUPPORTED_VIDEO_MESSAGE = '暂不支持该视频来源，请输入有效的视频地址';
+/** 活跃 / 等待清理中的房间运行数据（关闭或过期后立即清理） */
+export const ROOM_STORAGE_KEY = 'reelunion.mock.rooms';
+/** 房间关闭后保留的必要安全日志（独立于临时运行数据） */
+export const ROOM_AUDIT_STORAGE_KEY = 'reelunion.mock.roomAuditLog';
+const MAX_AUDIT_LOG_ENTRIES = 200;
 
 /** 去除控制字符并合并多余空白 */
 export function normalizeRoomName(raw: string): string {
@@ -193,11 +228,11 @@ export function normalizeRoomName(raw: string): string {
   return visible.replace(/\s+/g, ' ').trim();
 }
 
-/** 校验房间名称，返回错误文案；合法时返回 null（允许留空，提交时使用默认名称） */
+/** 校验房间名称，返回错误文案的 i18n key；合法时返回 null（允许留空，提交时使用默认名称） */
 export function validateRoomName(raw: string): string | null {
   const length = Array.from(normalizeRoomName(raw)).length;
   if (length > ROOM_NAME_MAX_LENGTH) {
-    return `房间名称最多 ${ROOM_NAME_MAX_LENGTH} 个字符`;
+    return 'validation.roomNameTooLong';
   }
   return null;
 }
@@ -210,10 +245,10 @@ export function normalizeRoomCode(raw: string): string {
     .slice(0, ROOM_CODE_LENGTH);
 }
 
-/** 校验房间号格式，返回错误文案；合法时返回 null */
+/** 校验房间号格式，返回错误文案的 i18n key；合法时返回 null */
 export function validateRoomCode(code: string): string | null {
-  if (!code) return '请输入房间号';
-  if (!ROOM_CODE_PATTERN.test(code)) return '房间号格式不正确';
+  if (!code) return 'validation.roomCodeRequired';
+  if (!ROOM_CODE_PATTERN.test(code)) return 'validation.roomCodeInvalid';
   return null;
 }
 
@@ -237,20 +272,20 @@ export function extractRoomCodeFromInviteLink(raw: string): string | null {
   return ROOM_CODE_PATTERN.test(code) ? code : null;
 }
 
-/** 校验视频地址（VIDEO-02）：V0.1 支持 http(s) 的 .mp4 / .webm 视频直链 */
+/** 校验视频地址（VIDEO-02）：V0.1 支持 http(s) 的 .mp4 / .webm 视频直链；错误返回 i18n key */
 export function validateVideoUrl(raw: string): { url: string } | { error: string } {
   const value = raw.trim();
-  if (!value) return { error: '请输入视频地址' };
+  if (!value) return { error: 'validation.videoUrlRequired' };
 
   let parsed: URL;
   try {
     parsed = new URL(value);
   } catch {
-    return { error: UNSUPPORTED_VIDEO_MESSAGE };
+    return { error: 'validation.videoUrlUnsupported' };
   }
 
   if (!/^https?:$/.test(parsed.protocol) || !/\.(mp4|webm)$/i.test(parsed.pathname)) {
-    return { error: UNSUPPORTED_VIDEO_MESSAGE };
+    return { error: 'validation.videoUrlUnsupported' };
   }
   return { url: value };
 }
@@ -292,10 +327,10 @@ export function deriveVideoTitle(url: string): string {
       .replace(/\.[a-z0-9]+$/i, '')
       .replace(/[-_]+/g, ' ')
       .trim();
-    if (!name) return 'Untitled Video';
+    if (!name) return i18n.t('room.info.untitledVideo');
     return name.replace(/\b\w/g, (char) => char.toUpperCase());
   } catch {
-    return 'Untitled Video';
+    return i18n.t('room.info.untitledVideo');
   }
 }
 
@@ -316,6 +351,13 @@ function normalizeRoom(room: RoomSummary): RoomSummary {
   const video = room.video ?? null;
   // 旧数据没有视频列表：有当前视频时回填为单项列表
   const videos = Array.isArray(room.videos) ? room.videos : video ? [video] : [];
+  // 旧数据缺少 emptySince：空房间以创建时间兜底，有人房间始终为 null
+  const emptySince =
+    members.length === 0
+      ? typeof room.emptySince === 'string' && Number.isFinite(Date.parse(room.emptySince))
+        ? room.emptySince
+        : createdAt
+      : null;
 
   return {
     ...room,
@@ -328,6 +370,7 @@ function normalizeRoom(room: RoomSummary): RoomSummary {
       typeof room.inviteUrl === 'string'
         ? room.inviteUrl
         : `${window.location.origin}/room/${room.roomCode}`,
+    emptySince,
     video,
     videos,
     playback: room.playback ?? {
@@ -343,7 +386,7 @@ function normalizeRoom(room: RoomSummary): RoomSummary {
 
 function readMockRooms(): Record<string, RoomSummary> {
   try {
-    const raw = localStorage.getItem(MOCK_STORAGE_KEY);
+    const raw = localStorage.getItem(ROOM_STORAGE_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return {};
@@ -359,10 +402,177 @@ function readMockRooms(): Record<string, RoomSummary> {
 
 function writeMockRooms(rooms: Record<string, RoomSummary>): void {
   try {
-    localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(rooms));
+    localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify(rooms));
   } catch {
     // 忽略存储失败，不影响本次演示流程
   }
+}
+
+function isAuditLogEntry(value: unknown): value is RoomAuditLogEntry {
+  if (!value || typeof value !== 'object') return false;
+  const entry = value as Record<string, unknown>;
+  return (
+    typeof entry.roomCode === 'string' &&
+    typeof entry.createdAt === 'string' &&
+    typeof entry.closedAt === 'string' &&
+    (entry.reason === 'host-closed' ||
+      entry.reason === 'empty-timeout' ||
+      entry.reason === 'max-lifetime') &&
+    typeof entry.hostId === 'string' &&
+    typeof entry.lastMemberCount === 'number'
+  );
+}
+
+function readAuditLog(): RoomAuditLogEntry[] {
+  try {
+    const raw = localStorage.getItem(ROOM_AUDIT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isAuditLogEntry) : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendAuditLog(entry: RoomAuditLogEntry): void {
+  try {
+    const log = [...readAuditLog(), entry].slice(-MAX_AUDIT_LOG_ENTRIES);
+    localStorage.setItem(ROOM_AUDIT_STORAGE_KEY, JSON.stringify(log));
+  } catch {
+    // 忽略存储失败
+  }
+}
+
+function isClosedRoomCode(roomCode: string): boolean {
+  return readAuditLog().some((entry) => entry.roomCode === roomCode);
+}
+
+/**
+ * 关闭 / 过期房间：立即清理临时运行数据（成员、视频、播放状态、聊天消息等），
+ * 仅向独立的安全日志追加最小审计信息（房间号、时间、原因、房主与人数）。
+ */
+function closeAndLog(
+  rooms: Record<string, RoomSummary>,
+  code: string,
+  room: RoomSummary,
+  reason: RoomCloseReason,
+  nowMs: number,
+): void {
+  delete rooms[code];
+  appendAuditLog({
+    roomCode: room.roomCode,
+    createdAt: room.createdAt,
+    closedAt: new Date(nowMs).toISOString(),
+    reason,
+    hostId: room.hostId,
+    lastMemberCount: room.members.length,
+  });
+}
+
+/**
+ * 生命周期清理：
+ * - 已关闭房间：立即清理
+ * - 所有成员离开（Inactive）：等待 30 分钟后过期清理，期间允许重新加入
+ * - 任意房间：创建后超过 24 小时过期清理
+ */
+function sweepRooms(rooms: Record<string, RoomSummary>, nowMs = Date.now()): boolean {
+  let changed = false;
+
+  for (const [code, room] of Object.entries(rooms)) {
+    if (room.status === 'closed') {
+      closeAndLog(rooms, code, room, 'host-closed', nowMs);
+      changed = true;
+      continue;
+    }
+
+    const createdAtMs = Date.parse(room.createdAt);
+    const maxDeadline = Number.isFinite(createdAtMs)
+      ? createdAtMs + ROOM_MAX_LIFETIME_MS
+      : nowMs + ROOM_MAX_LIFETIME_MS;
+
+    if (room.members.length === 0) {
+      const emptySinceMs = room.emptySince ? Date.parse(room.emptySince) : NaN;
+      if (!Number.isFinite(emptySinceMs)) {
+        room.emptySince = new Date(nowMs).toISOString();
+        changed = true;
+        continue;
+      }
+
+      const emptyDeadline = emptySinceMs + EMPTY_ROOM_TTL_MS;
+      if (nowMs >= emptyDeadline || nowMs >= maxDeadline) {
+        const reason: RoomCloseReason =
+          emptyDeadline <= maxDeadline ? 'empty-timeout' : 'max-lifetime';
+        closeAndLog(rooms, code, room, reason, nowMs);
+        changed = true;
+      }
+    } else {
+      if (room.emptySince !== null) {
+        room.emptySince = null;
+        changed = true;
+      }
+      if (nowMs >= maxDeadline) {
+        closeAndLog(rooms, code, room, 'max-lifetime', nowMs);
+        changed = true;
+      }
+    }
+  }
+
+  return changed;
+}
+
+function getNextExpiryAt(rooms: Record<string, RoomSummary>): number | null {
+  let next: number | null = null;
+  const consider = (deadline: number) => {
+    next = next === null ? deadline : Math.min(next, deadline);
+  };
+
+  for (const room of Object.values(rooms)) {
+    if (room.status === 'closed') return Date.now();
+
+    const createdAtMs = Date.parse(room.createdAt);
+    if (Number.isFinite(createdAtMs)) consider(createdAtMs + ROOM_MAX_LIFETIME_MS);
+
+    if (room.members.length === 0 && room.emptySince) {
+      const emptySinceMs = Date.parse(room.emptySince);
+      if (Number.isFinite(emptySinceMs)) consider(emptySinceMs + EMPTY_ROOM_TTL_MS);
+    }
+  }
+  return next;
+}
+
+let cleanupTimer: number | null = null;
+
+/** 立即安排下一次清理（关闭 / 过期后自动清理运行数据） */
+function scheduleCleanup(rooms: Record<string, RoomSummary>): void {
+  if (typeof window === 'undefined') return;
+  if (cleanupTimer !== null) {
+    window.clearTimeout(cleanupTimer);
+    cleanupTimer = null;
+  }
+
+  const nextAt = getNextExpiryAt(rooms);
+  if (nextAt === null) return;
+
+  const waitMs = Math.max(0, nextAt - Date.now()) + 100;
+  cleanupTimer = window.setTimeout(() => {
+    cleanupTimer = null;
+    loadRooms();
+  }, waitMs);
+}
+
+/** 读取房间前统一执行一次生命周期清理 */
+function loadRooms(): Record<string, RoomSummary> {
+  const rooms = readMockRooms();
+  const changed = sweepRooms(rooms);
+  if (changed) writeMockRooms(rooms);
+  scheduleCleanup(rooms);
+  return rooms;
+}
+
+function missingRoomError(roomCode: string): RoomError {
+  return isClosedRoomCode(roomCode)
+    ? new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED')
+    : new RoomError('ROOM_NOT_FOUND', 'room.errors.ROOM_NOT_FOUND');
 }
 
 function requireRoom(rawCode: string): RoomSummary {
@@ -372,29 +582,49 @@ function requireRoom(rawCode: string): RoomSummary {
     throw new RoomError('INVALID_CODE', formatError);
   }
 
-  const room = readMockRooms()[roomCode];
+  const room = loadRooms()[roomCode];
   if (!room) {
-    throw new RoomError('ROOM_NOT_FOUND', '未找到该房间');
+    throw missingRoomError(roomCode);
   }
   return room;
 }
 
+/** 确保房间内始终存在一名房主（用于重新加入等场景） */
+function ensureHostPresent(room: RoomSummary): void {
+  const hostMember = room.members.find((member) => member.role === 'host');
+  if (hostMember) {
+    room.hostId = hostMember.userId;
+    return;
+  }
+
+  const fallback =
+    room.members.find((member) => member.userId === room.hostId) ?? room.members[0];
+  if (!fallback) return;
+
+  room.hostId = fallback.userId;
+  room.members = room.members.map((member) => ({
+    ...member,
+    role: member.userId === fallback.userId ? 'host' : 'member',
+  }));
+}
+
 function saveRoom(room: RoomSummary): void {
-  const rooms = readMockRooms();
+  const rooms = loadRooms();
   rooms[room.roomCode] = room;
   writeMockRooms(rooms);
+  scheduleCleanup(rooms);
 }
 
 function ensureHost(room: RoomSummary, userId: string): void {
   if (room.hostId !== userId) {
-    throw new RoomError('FORBIDDEN', '仅房主可以执行该操作');
+    throw new RoomError('FORBIDDEN', 'room.errors.FORBIDDEN');
   }
 }
 
 export async function createRoom(input: CreateRoomInput): Promise<RoomSummary> {
   await delay(800);
 
-  const rooms = readMockRooms();
+  const rooms = loadRooms();
   let roomCode = generateRoomCode();
   while (rooms[roomCode]) {
     roomCode = generateRoomCode();
@@ -423,6 +653,7 @@ export async function createRoom(input: CreateRoomInput): Promise<RoomSummary> {
     ],
     inviteUrl: `${window.location.origin}/room/${roomCode}`,
     createdAt,
+    emptySince: null,
     video: null,
     videos: [],
     playback: {
@@ -437,6 +668,7 @@ export async function createRoom(input: CreateRoomInput): Promise<RoomSummary> {
 
   rooms[roomCode] = room;
   writeMockRooms(rooms);
+  scheduleCleanup(rooms);
   return room;
 }
 
@@ -449,51 +681,72 @@ export async function joinRoom(input: JoinRoomInput): Promise<JoinRoomResult> {
 
   await delay(600);
 
-  const rooms = readMockRooms();
+  const rooms = loadRooms();
   const room = rooms[roomCode];
   if (!room) {
-    throw new RoomError('ROOM_NOT_FOUND', '未找到该房间');
+    throw missingRoomError(roomCode);
   }
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
 
   const members = room.members;
   const existing = members.find((member) => member.userId === input.guest.userId);
   if (existing) {
     existing.status = 'online';
+    room.emptySince = null;
+    ensureHostPresent(room);
     saveRoom(room);
     return { room, alreadyMember: true };
   }
 
   if (members.length >= room.maxMembers) {
-    throw new RoomError('ROOM_FULL', '该房间人数已满');
+    throw new RoomError('ROOM_FULL', 'room.errors.ROOM_FULL');
   }
 
+  // 所有成员离开后的 Inactive 房间在过期前允许重新加入：清空等待计时并恢复 Active
+  const reactivating = members.length === 0;
+  const hasHost = members.some(
+    (member) => member.role === 'host' && member.userId === room.hostId,
+  );
   const member: RoomMember = {
     userId: input.guest.userId,
     nickname: input.guest.nickname,
     avatar: input.guest.avatarText,
-    role: 'member',
+    role: reactivating && !hasHost ? 'host' : 'member',
     status: 'online',
     joinedAt: new Date().toISOString(),
   };
   room.members = [...members, member];
+
+  if (reactivating) {
+    room.emptySince = null;
+    room.status = 'waiting';
+    if (member.role === 'host') room.hostId = member.userId;
+  }
+  ensureHostPresent(room);
   saveRoom(room);
   return { room, alreadyMember: false };
 }
 
+/** 重新读取房间快照（断线重连后用于恢复成员、聊天与播放状态） */
+export async function getRoom(roomCode: string): Promise<RoomSummary> {
+  await delay(120);
+  return requireRoom(roomCode);
+}
+
 /**
  * 添加或更换视频（VIDEO-01 / VIDEO-09，仅房主可操作）
- * - mode = 'add'：将新视频追加到房间视频列表，并切换为当前视频
- * - mode = 'replace'：用新视频替换当前视频在列表中的位置
+ * - mode = 'add'：将新视频追加到房间视频列表；已有正在播放的视频时保持原视频与播放状态不变，
+ *   仅在房间还没有视频时才设为当前视频
+ * - mode = 'replace'：用新视频替换当前视频在列表中的位置，并设为当前视频
  */
 export async function addRoomVideo(input: AddRoomVideoInput): Promise<RoomSummary> {
   await delay(400);
 
   const room = requireRoom(input.roomCode);
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
   ensureHost(room, input.userId);
 
@@ -533,21 +786,26 @@ export async function addRoomVideo(input: AddRoomVideoInput): Promise<RoomSummar
         : currentIndex
       : -1;
 
+  // 追加模式下已有当前视频：只入列，不打断正在播放的视频
+  const keepCurrentVideo = input.mode === 'add' && current !== null;
+
   if (input.mode === 'replace' && replaceIndex >= 0) {
     room.videos = room.videos.map((item, index) => (index === replaceIndex ? video : item));
   } else {
     room.videos = [...room.videos, video];
   }
 
-  room.video = video;
-  room.playback = {
-    status: 'paused',
-    currentTime: 0,
-    duration: video.duration,
-    updatedAt: now,
-    updatedBy: input.userId,
-  };
-  room.status = 'waiting';
+  if (!keepCurrentVideo) {
+    room.video = video;
+    room.playback = {
+      status: 'paused',
+      currentTime: 0,
+      duration: video.duration,
+      updatedAt: now,
+      updatedBy: input.userId,
+    };
+    room.status = 'waiting';
+  }
   saveRoom(room);
   return room;
 }
@@ -558,13 +816,13 @@ export async function selectRoomVideo(input: SelectRoomVideoInput): Promise<Room
 
   const room = requireRoom(input.roomCode);
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
   ensureHost(room, input.userId);
 
   const target = room.videos[input.index];
   if (!target) {
-    throw new RoomError('INVALID_VIDEO', '未找到该视频');
+    throw new RoomError('INVALID_VIDEO', 'room.errors.INVALID_VIDEO');
   }
 
   room.video = target;
@@ -586,13 +844,13 @@ export async function removeRoomVideo(input: RemoveRoomVideoInput): Promise<Room
 
   const room = requireRoom(input.roomCode);
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
   ensureHost(room, input.userId);
 
   const removed = room.videos[input.index];
   if (!removed) {
-    throw new RoomError('INVALID_VIDEO', '未找到该视频');
+    throw new RoomError('INVALID_VIDEO', 'room.errors.INVALID_VIDEO');
   }
 
   const current = room.video;
@@ -624,7 +882,7 @@ export async function removeRoomVideo(input: RemoveRoomVideoInput): Promise<Room
 export async function updatePlayback(input: UpdatePlaybackInput): Promise<RoomSummary> {
   const room = requireRoom(input.roomCode);
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
   ensureHost(room, input.userId);
 
@@ -653,17 +911,17 @@ export async function updatePlayback(input: UpdatePlaybackInput): Promise<RoomSu
 export async function sendChatMessage(input: SendMessageInput): Promise<RoomSummary> {
   const text = input.text.replace(/\s+/g, ' ').trim();
   if (!text) {
-    throw new RoomError('INVALID_MESSAGE', '消息内容不能为空');
+    throw new RoomError('INVALID_MESSAGE', 'validation.messageEmpty');
   }
   if (Array.from(text).length > CHAT_MESSAGE_MAX_LENGTH) {
-    throw new RoomError('INVALID_MESSAGE', `消息最多 ${CHAT_MESSAGE_MAX_LENGTH} 个字符`);
+    throw new RoomError('INVALID_MESSAGE', 'validation.messageTooLong');
   }
 
   await delay(180);
 
   const room = requireRoom(input.roomCode);
   if (room.status === 'closed') {
-    throw new RoomError('ROOM_CLOSED', '该房间已关闭');
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
   }
 
   room.messages = [
@@ -681,17 +939,93 @@ export async function sendChatMessage(input: SendMessageInput): Promise<RoomSumm
   return room;
 }
 
-/** 退出房间（ROOM-10 / ROOM-11）：普通成员退出释放名额，房主退出关闭房间 */
-export async function leaveRoom(input: LeaveRoomInput): Promise<LeaveRoomResult> {
-  const room = requireRoom(input.roomCode);
-
-  if (room.hostId === input.userId) {
-    room.status = 'closed';
-    saveRoom(room);
-    return { closed: true };
+/** 房主主动关闭房间：立即关闭、邀请码失效，并立即清理临时运行数据（仅保留安全日志） */
+export async function closeRoom(input: CloseRoomInput): Promise<void> {
+  const roomCode = normalizeRoomCode(input.roomCode);
+  const formatError = validateRoomCode(roomCode);
+  if (formatError) {
+    throw new RoomError('INVALID_CODE', formatError);
   }
 
+  const rooms = loadRooms();
+  const room = rooms[roomCode];
+  if (!room) {
+    throw missingRoomError(roomCode);
+  }
+  if (room.status === 'closed') {
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
+  }
+  ensureHost(room, input.userId);
+
+  closeAndLog(rooms, roomCode, room, 'host-closed', Date.now());
+  writeMockRooms(rooms);
+  scheduleCleanup(rooms);
+}
+
+/**
+ * 退出房间（ROOM-10 / ROOM-11）：
+ * - 房主退出但仍有其他成员：转移 Host 权限，房间继续运行
+ * - 所有成员都已离开：房间进入 Inactive，保留 30 分钟供重新加入，超时后自动清理
+ */
+export async function leaveRoom(input: LeaveRoomInput): Promise<LeaveRoomResult> {
+  const roomCode = normalizeRoomCode(input.roomCode);
+  const formatError = validateRoomCode(roomCode);
+  if (formatError) {
+    throw new RoomError('INVALID_CODE', formatError);
+  }
+
+  const rooms = loadRooms();
+  const room = rooms[roomCode];
+  if (!room) {
+    throw missingRoomError(roomCode);
+  }
+  if (room.status === 'closed') {
+    throw new RoomError('ROOM_CLOSED', 'room.errors.ROOM_CLOSED');
+  }
+
+  const leaving = room.members.find((member) => member.userId === input.userId);
+  if (!leaving) {
+    return { closed: false };
+  }
+
+  const wasHost = room.hostId === input.userId || leaving.role === 'host';
   room.members = room.members.filter((member) => member.userId !== input.userId);
+
+  if (room.members.length > 0) {
+    room.emptySince = null;
+    if (wasHost) {
+      const nextHost = room.members[0];
+      room.hostId = nextHost.userId;
+      room.members = room.members.map((member) => ({
+        ...member,
+        role: member.userId === nextHost.userId ? 'host' : 'member',
+      }));
+    } else {
+      ensureHostPresent(room);
+    }
+    saveRoom(room);
+
+    const newHost = wasHost
+      ? room.members.find((member) => member.userId === room.hostId)
+      : undefined;
+    return {
+      closed: false,
+      newHostId: newHost?.userId,
+      newHostNickname: newHost?.nickname,
+    };
+  }
+
+  // 所有成员离开：进入 Inactive（等待清理），保留播放进度与列表以便过期前重新加入
+  const nowIso = new Date().toISOString();
+  room.members = [];
+  room.emptySince = nowIso;
+  room.status = 'waiting';
+  room.playback = {
+    ...room.playback,
+    status: 'paused',
+    updatedAt: nowIso,
+    updatedBy: room.hostId,
+  };
   saveRoom(room);
-  return { closed: false };
+  return { closed: false, inactive: true };
 }

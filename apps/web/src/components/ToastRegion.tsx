@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { ToastMessage } from '../hooks/useToast';
 import { AlertIcon, CheckIcon, CloseIcon } from './icons';
 
@@ -7,6 +8,8 @@ interface ToastRegionProps {
 }
 
 export function ToastRegion({ toasts, onDismiss }: ToastRegionProps) {
+  const { t } = useTranslation();
+
   return (
     <div
       aria-live="polite"
@@ -34,7 +37,7 @@ export function ToastRegion({ toasts, onDismiss }: ToastRegionProps) {
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              aria-label="关闭提示"
+              aria-label={t('common.dismissToast')}
               className="ml-1 rounded-full p-1 opacity-60 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
             >
               <CloseIcon className="h-3.5 w-3.5" />

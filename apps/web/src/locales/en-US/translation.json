@@ -1,0 +1,1066 @@
+{
+  "meta": {
+    "home": "Reelunion · Movies bring us together",
+    "createRoom": "Create a Room · Reelunion",
+    "joinRoom": "Join a Room · Reelunion",
+    "about": "About Reelunion",
+    "privacy": "Privacy Policy · Reelunion",
+    "faq": "FAQ · Reelunion"
+  },
+  "common": {
+    "brand": "Reelunion",
+    "tagline": "Movies bring us together.",
+    "home": "Home",
+    "createRoom": "Create Room",
+    "joinRoom": "Join Room",
+    "about": "About",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "done": "Done",
+    "retry": "Retry",
+    "close": "Close",
+    "closeDialog": "Close dialog",
+    "dismissToast": "Dismiss notification",
+    "backToHome": "Back to Home",
+    "you": "You",
+    "host": "Host",
+    "guest": "Guest"
+  },
+  "language": {
+    "label": "Language",
+    "switch": "Switch language",
+    "zh-CN": "简体中文",
+    "en-US": "English"
+  },
+  "nav": {
+    "aria": "Main navigation",
+    "home": "Home",
+    "createRoom": "Create Room",
+    "joinRoom": "Join Room"
+  },
+  "userMenu": {
+    "openProfile": "Current guest {{nickname}}, open profile",
+    "profile": "Profile",
+    "guestStatus": "Guest · No account required",
+    "welcome": "Welcome to Reelunion. Enjoy your movie night!",
+    "editProfile": "Edit Profile",
+    "editing": "Editing",
+    "displayName": "Display Name",
+    "displayNamePlaceholder": "Enter your display name",
+    "nicknameHint": "2–20 characters. Your avatar updates automatically.",
+    "profileUpdated": "Profile Updated",
+    "aboutReelunion": "About Reelunion"
+  },
+  "validation": {
+    "nicknameEmpty": "Nickname cannot be empty",
+    "nicknameTooShort": "Nickname must be at least {{min}} characters",
+    "nicknameTooLong": "Nickname must be at most {{max}} characters",
+    "roomNameTooLong": "Room name must be at most {{max}} characters",
+    "roomCodeRequired": "Please enter a room code",
+    "roomCodeInvalid": "Invalid room code format",
+    "videoUrlRequired": "Please enter a video URL",
+    "videoUrlUnsupported": "This video source is not supported. Please enter a valid video URL.",
+    "inviteLinkInvalid": "Invalid invitation link. Please check the link and try again.",
+    "messageEmpty": "Message cannot be empty",
+    "messageTooLong": "Message must be at most {{max}} characters"
+  },
+  "home": {
+    "hero": {
+      "subtitle": "No matter how far apart you are, enjoy movie time together.",
+      "description": "Create a private watch room, invite friends or your partner, and watch videos in sync while sharing the moment together."
+    },
+    "actions": {
+      "aria": "Room actions",
+      "createTitle": "Create a Room",
+      "createDesc": "Create a new private watch space",
+      "joinTitle": "Join a Room",
+      "joinDesc": "Enter a room code and watch with friends",
+      "roomCodeLabel": "Room code",
+      "roomCodePlaceholder": "Enter room code",
+      "join": "Join",
+      "joining": "Joining"
+    },
+    "footer": "Reelunion · {{tagline}}"
+  },
+  "create": {
+    "title": "Create a Room",
+    "tagline": "Your movie night starts here.",
+    "subtitle": "Create a room and invite friends to watch together.",
+    "settingsTitle": "Room Settings",
+    "settingsSubtitle": "Set up your room details",
+    "roomName": "Room Name",
+    "roomNamePlaceholder": "My Movie Night",
+    "roomNameHint": "Give your room a name.",
+    "maxMembers": "Maximum Members",
+    "peopleCount": "{{n}} people",
+    "maxMembersHint": "Total number of people in the room, including the host.",
+    "privateRoom": "Private Room",
+    "privateDesc": "Only through invitation or room code",
+    "publicDesc": "Public room — anyone with the room code can join",
+    "creating": "Creating Room…",
+    "submit": "Create Room"
+  },
+  "join": {
+    "title": "Join a Room",
+    "tagline": "The best movies are better together.",
+    "subtitle": "Enter a room code and enjoy movie time with friends.",
+    "roomCode": "Room Code",
+    "roomCodePlaceholder": "Enter room code (e.g. R8K2P)",
+    "join": "Join Room",
+    "joining": "Joining…",
+    "or": "or",
+    "viaInviteLink": "Join via invitation link",
+    "inviteLinkLabel": "Invitation link",
+    "inviteLinkPlaceholder": "Paste link (e.g. https://reelunion.app/room/R8K2P)",
+    "useLink": "Use link",
+    "inviteLinkHint": "Paste the invitation link a friend shared. We'll detect the room code automatically and join."
+  },
+  "room": {
+    "errors": {
+      "ROOM_NOT_FOUND": "Room not found",
+      "ROOM_CLOSED": "This room has been closed",
+      "ROOM_FULL": "This room is full",
+      "FORBIDDEN": "Only the host can perform this action",
+      "INVALID_VIDEO": "Video not found",
+      "INVALID_MESSAGE": "Invalid message content"
+    },
+    "header": {
+      "homeAria": "Reelunion home",
+      "breadcrumbAria": "Room path",
+      "backHome": "Back to home",
+      "roomLabel": "Room {{code}}",
+      "copyCode": "Copy room code",
+      "codeCopied": "Room code copied · {{code}}",
+      "codeCopyFailed": "Copy failed. Please copy the room code manually.",
+      "connectionStatus": "Connection status: {{status}}",
+      "invite": "Invite",
+      "inviteTitle": "Invite friends to the room",
+      "leaveRoom": "Leave Room",
+      "leaveRoomTitle": "Leave room",
+      "hostTitle": "You are the host of this room"
+    },
+    "connection": {
+      "connecting": "Connecting",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "reconnecting": "Reconnecting",
+      "failed": "Disconnected",
+      "restoredToast": "Connection Restored · You're back! Your room is up to date.",
+      "failedTitle": "Connection Failed",
+      "failedDesc": "We couldn't reconnect to your watch room.",
+      "reconnectingTitle": "Reconnecting...",
+      "reconnectingDesc": "Reconnecting to your watch room.",
+      "lostTitle": "Connection Lost",
+      "lostDesc": "Your connection was interrupted. Trying to reconnect..."
+    },
+    "page": {
+      "entering": "Entering the room…",
+      "errorTitle": "Unable to enter the room",
+      "errorFallback": "The room is temporarily unavailable",
+      "asideAria": "Members and chat"
+    },
+    "footer": {
+      "tagline": "Better Together"
+    },
+    "leave": {
+      "title": "Leave Room?",
+      "hostDescWithMembers": "You are the host. If you leave, host permission will transfer to another member and the room will keep running. You can also close the room immediately and remove all members.",
+      "hostDescAlone": "You are the only member in this room. If you leave, the room will become inactive and stay open for 30 minutes so you can rejoin; after that it closes automatically. You can also close the room immediately.",
+      "memberDesc": "You will leave the current room. If all members leave, the room stays available for 30 minutes so you can rejoin, and closes automatically after that.",
+      "closeRoom": "Close Room",
+      "leaveRoom": "Leave Room"
+    },
+    "toasts": {
+      "roomClosed": "Room closed",
+      "leftRoom": "You left the room",
+      "hostTransferred": "You left the room · Host transferred to {{name}}",
+      "roomInactive": "You left the room · The room will close automatically in 30 minutes",
+      "closeRoomFailed": "Failed to close the room. Please try again.",
+      "roomCreated": "Room created · Room code {{code}}",
+      "roomCreateFailed": "Failed to create the room. Please try again later.",
+      "alreadyInRoom": "You are already in this room · {{code}}",
+      "joinedRoom": "Joined room · {{code}}",
+      "joinFailed": "Network error. Please try again.",
+      "playSyncFailed": "Failed to sync play state. Please try again.",
+      "pauseSyncFailed": "Failed to sync pause state. Please try again.",
+      "videoAdded": "Video added to the playlist",
+      "videoReplaced": "Video updated. Room members will load the new video in sync.",
+      "videoAddFailed": "Failed to add the video. Please try again later.",
+      "videoSelectedFailed": "Failed to switch the video. Please try again.",
+      "videoRemoved": "Video removed from the playlist",
+      "videoRemoveFailed": "Failed to remove the video. Please try again.",
+      "messageSendFailed": "Failed to send the message. Please try again.",
+      "leaveFailed": "Failed to leave the room. Please try again.",
+      "synced": "Synced to the latest playback position"
+    },
+    "stage": {
+      "aria": "Video playback area"
+    },
+    "player": {
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "loadingVideo": "Loading Video...",
+      "buffering": "Buffering...",
+      "unavailable": "Video unavailable",
+      "unavailableDesc": "The video URL is invalid, unreachable, or in an unsupported format. Check the link and try again.",
+      "changeVideo": "Change Video",
+      "syncToLatest": "Sync to the latest playback position",
+      "outOfSync": "Out of sync · {{members}}",
+      "outOfSyncShort": "Out of sync",
+      "loadFailed": "Load failed",
+      "syncing": "Syncing…",
+      "inSync": "In Sync",
+      "quality": "Video quality",
+      "qualityTitle": "Video quality selection is not available yet (depends on the video source)",
+      "play": "Play",
+      "hostOnlyPlay": "Only the host can control playback",
+      "waitingTitle": "Waiting for a video",
+      "waitingDesc": "Waiting for the host to add a video. Once added, it will sync to all members automatically.",
+      "addVideo": "Add Video",
+      "waitingMemberHint": "You can chat with everyone in the panel on the right"
+    },
+    "controls": {
+      "progress": "Playback progress",
+      "progressHostTitle": "Drag to adjust playback progress",
+      "progressMemberTitle": "Only the host can adjust playback progress",
+      "unmute": "Unmute",
+      "mute": "Mute",
+      "volume": "Volume",
+      "rewind10": "Rewind 10 seconds",
+      "forward10": "Forward 10 seconds",
+      "hostOnly": "Only the host can control playback",
+      "pause": "Pause",
+      "play": "Play",
+      "subtitles": "Subtitles",
+      "subtitlesTitle": "Subtitles are not available yet",
+      "settings": "Playback settings",
+      "speed": "Playback Speed",
+      "fit": "Fit Mode",
+      "fitContain": "Contain",
+      "fitCover": "Cover",
+      "source": "Source",
+      "localOnly": "Speed and fit mode only apply to this device",
+      "exitPip": "Exit picture-in-picture",
+      "pip": "Picture-in-picture",
+      "pipUnsupported": "Picture-in-picture is not supported for this video source or browser",
+      "exitFullscreen": "Exit fullscreen",
+      "fullscreen": "Fullscreen"
+    },
+    "info": {
+      "aria": "Current video information",
+      "noVideo": "No video yet",
+      "untitledVideo": "Untitled Video",
+      "addedBy": "Added by {{name}}",
+      "waitingHost": "Waiting for the host to add a video",
+      "hostOnlyChange": "Only the host can change the video",
+      "changeVideoTitle": "Change current video",
+      "changeVideo": "Change Video"
+    },
+    "playlist": {
+      "aria": "Playlist",
+      "title": "Playlist",
+      "count_one": "{{count}} video",
+      "count_other": "{{count}} videos",
+      "noPlaying": "No video playing",
+      "addTitle": "Add a new video to the playlist",
+      "addHostOnly": "Only the host can add videos",
+      "addVideo": "Add Video",
+      "collapse": "Collapse playlist",
+      "expand": "Expand playlist",
+      "emptyHost": "No videos yet. Click Add Video to add the first one.",
+      "emptyMember": "Waiting for the host to add a video",
+      "addedBy": "{{format}} · {{duration}} · Added by {{name}}",
+      "playing": "Playing",
+      "queued": "Queued",
+      "moreActionsAria": "More actions for {{title}}",
+      "moreActions": "More actions",
+      "moreActionsHostOnly": "Only the host can manage the playlist",
+      "playThis": "Play this video",
+      "changeVideo": "Change Video",
+      "remove": "Remove from list"
+    },
+    "members": {
+      "aria": "Room members",
+      "title": "Members ({{n}})",
+      "limitTitle": "{{n}} current members, limit {{max}}",
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "chat": {
+      "aria": "Real-time chat",
+      "title": "Chat",
+      "logAria": "Chat messages",
+      "emptyLine1": "No messages yet",
+      "emptyLine2": "Say hello to everyone",
+      "inputLabel": "Chat message",
+      "placeholder": "Say something...",
+      "insertEmoji": "Insert emoji",
+      "send": "Send message"
+    },
+    "addVideo": {
+      "addTitle": "Add Video",
+      "changeTitle": "Change Video",
+      "subtitle": "Choose a video source for your room.",
+      "demoDescription": "A story of love, courage, and the power of family.",
+      "loadFailed": "Failed to load the video. Check whether the link is valid or try another video source.",
+      "step1": "Select Source",
+      "comingSoon": "Coming soon",
+      "step2": "Enter Video URL",
+      "urlHint": "Enter a direct video URL that can be played in your browser.",
+      "tryDemo": "Try demo video (Frozen)",
+      "step3": "Preview & Confirm",
+      "previewInvalid": "Enter a valid video URL to preview it here.",
+      "previewPrompt": "Enter a video URL above to preview it here.",
+      "checking": "Checking video source…",
+      "hostOnlyHint": "Only the room host can add or replace videos.",
+      "adding": "Adding…",
+      "replace": "Replace Video",
+      "addToRoom": "Add to Room",
+      "resolutionUnknown": "Resolution unknown",
+      "ready": "Video is ready to add!",
+      "directLinkDesc": "Direct video link from {{hostname}}.",
+      "sources": {
+        "url": {
+          "label": "Video URL",
+          "hint": "MP4 / WebM",
+          "badge": "Recommended"
+        },
+        "youtube": {
+          "label": "YouTube",
+          "hint": "Official Player",
+          "badge": "Coming Soon"
+        },
+        "hls": {
+          "label": "HLS Stream",
+          "hint": "M3U8 Source",
+          "badge": "Coming Soon"
+        },
+        "screen": {
+          "label": "Screen Sharing",
+          "hint": "Share Your Screen",
+          "badge": "Coming Soon"
+        }
+      }
+    },
+    "invite": {
+      "title": "Invite Friends",
+      "subtitle": "Bring everyone together for movie night.",
+      "yourRoom": "Your Watch Room",
+      "members": "{{used}} / {{max}} members",
+      "statusClosed": "Room Closed",
+      "statusFull": "Room Full",
+      "statusActive": "Room Active",
+      "linkTitle": "Invitation Link",
+      "linkDesc": "Share this link with your friends to join the room.",
+      "linkAria": "Invitation link",
+      "copyLinkTitle": "Copy invitation link",
+      "copyLinkDisabledTitle": "The room is closed and the invitation link is no longer valid",
+      "copy": "Copy",
+      "copiedToClipboard": "Copied to clipboard!",
+      "copyLinkFailed": "Copy failed. Please select the link above and copy it manually.",
+      "codeTitle": "Room Code",
+      "enterManually": "Enter manually",
+      "codeAria": "Room code",
+      "copyCodeTitle": "Copy room code",
+      "copyCodeDisabledTitle": "The room is closed",
+      "copied": "Copied!",
+      "copyCode": "Copy Code",
+      "copyCodeFailed": "Copy failed. Please select the room code above and copy it manually.",
+      "codeDesc": "Share this code with friends who want to join manually.",
+      "reminderTitle": "A little reminder",
+      "reminderActive": "Anyone with the invitation link can join this room while it remains active and has available space.",
+      "reminderClosed": "This room has been closed. The invitation link is no longer valid.",
+      "reminderFull": "This room is full right now. New members cannot join until a spot opens up."
+    }
+  },
+  "format": {
+    "duration": {
+      "hm": "{{hours}} h {{minutes}} min",
+      "ms": "{{minutes}} min {{seconds}} sec",
+      "s": "{{seconds}} sec"
+    }
+  },
+  "about": {
+    "badge": "About Reelunion",
+    "heroTitle1": "More Than Watching.",
+    "heroTitle2": "It's Being Together.",
+    "tagline": "Movies bring us together.",
+    "heroDesc": "A shared space for movies, moments, and meaningful connections.",
+    "story": {
+      "label": "Our Story",
+      "title": "Movies are better together.",
+      "p1": "A movie is more than images on a screen — it is a moment shared between people.",
+      "p2": "Sometimes you want to watch a film with a friend far away.",
+      "p3": "Sometimes you just want someone to share an ordinary evening with.",
+      "p4": "Reelunion wants to make those moments simple."
+    },
+    "oneRoom": {
+      "title": "One Room. One Movie. Everyone Together.",
+      "desc": "Reelunion is an online synchronized watching space for couples and friends.",
+      "features": {
+        "syncTitle": "Synchronized Watching",
+        "syncDesc": "Play, pause, and progress stay in sync.",
+        "privateTitle": "Private Rooms",
+        "privateDesc": "Create a private room and invite your friends.",
+        "playlistTitle": "Shared Playlist",
+        "playlistDesc": "Add favorite videos to a shared playlist.",
+        "chatTitle": "Real-time Chat",
+        "chatDesc": "Share your thoughts while watching together."
+      }
+    },
+    "mockup": {
+      "playlist": "Playlist · 3 videos",
+      "addVideo": "+ Add Video",
+      "playing": "Playing",
+      "queued": "Queued",
+      "members": "Members (3)",
+      "you": "You",
+      "chat": "Chat",
+      "chatMessage1": "This movie is so good!",
+      "chatMessage2": "Love this animation!"
+    },
+    "howItWorks": {
+      "label": "How It Works",
+      "step1Title": "Create a Room",
+      "step1Desc": "Create a private room and get ready for movie night.",
+      "step2Title": "Invite Your Friends",
+      "step2Desc": "Copy the invitation link and let your friends join.",
+      "step3Title": "Watch Together",
+      "step3Desc": "Watch in sync, chat, and share the moment together."
+    },
+    "philosophy": {
+      "label": "Our Philosophy",
+      "title": "A little closer, even when miles apart.",
+      "p1": "Great movies create memories.",
+      "p2": "Sharing them makes those memories even better.",
+      "p3": "Even miles apart, you can share the same moment.",
+      "p4": "We believe movies make stories happen, and companionship makes those stories even more special."
+    },
+    "cta": {
+      "title": "Your Next Movie Night Starts Here.",
+      "desc": "Bring your favorite people. Pick a movie. Enjoy the moment.",
+      "button": "Create a Room"
+    }
+  },
+  "privacy": {
+    "badge": "Privacy & Security",
+    "title": "Privacy Policy",
+    "subtitle": "How we protect your information",
+    "intro": "Your privacy matters. We believe watching together should feel safe and simple.",
+    "lastUpdated": "Last Updated: 2026-12-22",
+    "glanceTitle": "Your Privacy at a Glance",
+    "glance": {
+      "guestTitle": "Guest First",
+      "guestDesc": "Use Reelunion as a guest with no registration required.",
+      "dataTitle": "Limited Data",
+      "dataDesc": "We only process the information needed to provide the service.",
+      "protectionTitle": "Data Protection",
+      "protectionDesc": "We take reasonable measures to protect your data.",
+      "controlTitle": "User Control",
+      "controlDesc": "You can manage locally stored information such as your nickname."
+    },
+    "tocTitle": "On This Page",
+    "tocAria": "On this page",
+    "introParagraphs": [
+      "Welcome to Reelunion (referred to as \"we\" or \"the Platform\").",
+      "Reelunion is an online synchronized watching platform for friends and couples. Users can create private watch rooms, invite other members, watch videos in sync, and communicate in real time.",
+      "We value your privacy and the protection of your personal information. This Privacy Policy explains what information we may process when you visit or use Reelunion, how we use that information, and how you can manage your information.",
+      "By using Reelunion, you acknowledge that you have read this Privacy Policy. Where applicable law requires separate consent for certain personal information processing activities, we will seek your consent separately in accordance with that law."
+    ],
+    "sections": [
+      {
+        "id": "collect",
+        "title": "1. Information We Collect",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "To provide the core watching service, we may process the following information."
+          }
+        ],
+        "subsections": [
+          {
+            "title": "1.1 Guest Identity Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Reelunion V0.1 supports guest mode, so you can use it without registering an account."
+              },
+              {
+                "type": "p",
+                "text": "On your first visit, the Platform may generate and store:"
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "A guest user identifier (User ID).",
+                  "A guest nickname.",
+                  "An avatar identifier generated from your nickname.",
+                  "User preferences stored locally in your browser."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "This information is used to identify your guest identity, display member information, and maintain the watching experience."
+              }
+            ]
+          },
+          {
+            "title": "1.2 Room Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "When you create or join a watch room, the Platform may process:"
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "Room identifiers and room invite codes.",
+                  "Room names and room status.",
+                  "Room members and their online status.",
+                  "Records of members joining and leaving rooms."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "This information is used for room management and real-time multi-user collaboration."
+              }
+            ]
+          },
+          {
+            "title": "1.3 Video and Playback Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "When you add a video to a watch room, the Platform may process:"
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "Video links submitted by users.",
+                  "Video titles and basic media information.",
+                  "Playlist information.",
+                  "Current playback status and playback progress.",
+                  "Data needed to switch videos and synchronize playback."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Reelunion does not automatically obtain ownership of or content rights to a video merely because you submit its link."
+              },
+              {
+                "type": "p",
+                "text": "Please make sure you have the right to access and share the video resources you submit."
+              }
+            ]
+          },
+          {
+            "title": "1.4 Chat Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "When you use the room chat feature, the Platform processes messages you actively send, including:"
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "Message text.",
+                  "Sender nickname and identity identifier.",
+                  "Time the message was sent.",
+                  "The watch room the message belongs to."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "This information is used to deliver real-time messages to room members."
+              }
+            ]
+          },
+          {
+            "title": "1.5 Technical and Connection Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "To ensure the Platform operates properly, stays secure, and can be troubleshooted, the deployed service may process necessary technical information, such as:"
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "IP address.",
+                  "Browser type and version.",
+                  "Device and operating system information.",
+                  "Network connection status.",
+                  "Service request and error logs."
+                ]
+              },
+              {
+                "type": "p",
+                "text": "The actual scope of collection depends on the configuration of the server, hosting services, and logging systems."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "use",
+        "title": "2. How We Use This Information",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We use relevant information only to the extent necessary to provide, maintain, and improve the service, mainly including:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Creating and managing watch rooms.",
+              "Identifying guest identities and displaying member information.",
+              "Processing invitation links and room join requests.",
+              "Loading videos and managing playlists.",
+              "Enabling play, pause, and progress synchronization.",
+              "Providing real-time chat and member status updates.",
+              "Handling network issues and restoring connections.",
+              "Troubleshooting technical issues and maintaining Platform security."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We will not use user information for purposes unrelated to the above unless we have the necessary authorization or another lawful basis for processing."
+          }
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "3. Information Storage and Retention",
+        "subsections": [
+          {
+            "title": "3.1 Browser Local Storage",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Your Reelunion guest profile may be stored in your browser's local storage (for example, localStorage) so that your nickname and guest identity can be restored after refreshing the page or reopening the browser."
+              },
+              {
+                "type": "p",
+                "text": "Clearing browser data, using private browsing, or switching devices may prevent your local identity information from being restored."
+              }
+            ]
+          },
+          {
+            "title": "3.2 Room Data",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Room information, member status, playlists, and real-time playback status are processed by the Platform's server."
+              },
+              {
+                "type": "p",
+                "text": "The specific retention period depends on the room lifecycle and server storage configuration. For temporary room data in V0.1, a server restart may also cause related data to be lost."
+              }
+            ]
+          },
+          {
+            "title": "3.3 Chat Messages",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "How long chat messages are retained depends on the room lifecycle and the actual data storage solution deployed. We will specify the corresponding retention rules when persistent chat history is officially enabled."
+              }
+            ]
+          },
+          {
+            "title": "3.4 Log Information",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "The server may retain necessary operational, security, and error logs for service maintenance, troubleshooting, and security protection. The specific retention period is subject to the actual operational configuration."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "4. Information Sharing and Disclosure",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We do not sell users' personal information arbitrarily."
+          },
+          {
+            "type": "p",
+            "text": "Relevant information may be processed or disclosed in the following necessary circumstances:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Service providers: We may use relevant technical service providers for website hosting, server operation, network communication, and security protection.",
+              "Room members: Your nickname, avatar, and chat messages you actively send may be displayed to other members of the same watch room.",
+              "Legal requirements: Necessary information may be disclosed in accordance with applicable laws and regulations, judicial proceedings, or lawful requests from competent authorities.",
+              "Security protection: Necessary measures may be taken where there is a lawful basis to protect the legitimate rights and interests of the Platform, users, or the public."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We will limit the scope of shared information as much as possible."
+          }
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "5. Cookies and Local Storage",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Reelunion may use browser local storage technologies to maintain guest identity, save user preferences, and improve the user experience."
+          },
+          {
+            "type": "p",
+            "text": "Local storage is not exactly the same as cookies."
+          },
+          {
+            "type": "p",
+            "text": "You can clear relevant data through your browser settings, but you may need to generate a new guest identity afterward."
+          },
+          {
+            "type": "p",
+            "text": "If analytics tools, advertising services, or other cookie technologies are introduced in the future, we will update this Policy based on actual usage and provide corresponding choice mechanisms where required by law."
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "title": "6. How You Can Manage Your Information",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In the current guest mode, you can:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Change your guest nickname.",
+              "View the avatar and nickname currently displayed.",
+              "Clear locally stored guest profile data through your browser settings.",
+              "Leave the current watch room at any time.",
+              "Stop sending chat messages or stop using the Platform."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If you wish to access, correct, or delete relevant personal information stored on the Platform's server, you can contact us using the contact details provided in this Policy."
+          },
+          {
+            "type": "p",
+            "text": "We will handle such requests within the scope required by applicable law."
+          }
+        ]
+      },
+      {
+        "id": "minors",
+        "title": "7. Privacy of Minors",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Reelunion is not a platform specifically designed for children."
+          },
+          {
+            "type": "p",
+            "text": "If you are a minor, please use this service under the guidance of a guardian."
+          },
+          {
+            "type": "p",
+            "text": "If we discover that personal information of a minor requiring guardian consent under applicable law has been processed without proper authorization, we will take appropriate measures in accordance with applicable law."
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "title": "8. Information Security",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We take reasonable technical and administrative measures based on the actual service situation to protect information from unauthorized access, disclosure, modification, or loss."
+          },
+          {
+            "type": "p",
+            "text": "However, internet transmission and electronic storage cannot guarantee absolute security. We cannot promise that no security incident will occur in any system under all circumstances."
+          }
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "9. Updates to This Privacy Policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This Privacy Policy may be adjusted as Reelunion's features, technical architecture, and service scope evolve."
+          },
+          {
+            "type": "p",
+            "text": "After an update, we will revise the last updated date on this page and, where appropriate, notify users through website announcements or other reasonable means."
+          },
+          {
+            "type": "p",
+            "text": "For material changes, we will carry out the necessary notice and consent procedures in accordance with applicable law."
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "10. Contact Us",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "If you have any questions about this Privacy Policy, personal information processing, or data management, you can contact us through the following:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Product name: Reelunion",
+              "Privacy contact email: Zhoozie@163.com"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We will respond to your privacy-related requests within the scope required by applicable law."
+          }
+        ]
+      }
+    ],
+    "closingTagline": "Movies bring us together."
+  },
+  "faq": {
+    "heroBadge": "Help Center",
+    "heroTitle": "How can we help?",
+    "heroSubtitle": "Find answers to common questions about Reelunion.",
+    "searchLabel": "Search questions",
+    "searchPlaceholder": "Search questions...",
+    "clearSearch": "Clear search",
+    "categoriesTitle": "Browse by Category",
+    "categoriesAria": "Question categories",
+    "listAria": "Frequently asked questions",
+    "searchResults": "Search Results ({{count}})",
+    "popularQuestions": "Popular Questions",
+    "noResultsTitle": "No answers found",
+    "noResultsDesc": "Try a different keyword, or clear the current filters.",
+    "clearFilters": "Clear filters",
+    "contactTitle": "Still need help?",
+    "contactDesc": "Can't find the answer you're looking for?",
+    "contactButton": "Contact Support",
+    "categories": {
+      "getting-started": "Getting Started",
+      "rooms-invitations": "Rooms & Invitations",
+      "video-playback": "Video Playback",
+      "playlist": "Playlist",
+      "playback-sync": "Playback Sync",
+      "chat-members": "Chat & Members",
+      "privacy-security": "Privacy & Security",
+      "troubleshooting": "Troubleshooting"
+    },
+    "items": {
+      "need-account": {
+        "question": "Do I need an account to use Reelunion?",
+        "answer": [
+          "No registration is required. Reelunion V0.1 uses a guest mode: on your first visit, a guest identity, nickname, and initial avatar are generated automatically and saved in your browser.",
+          "You can change your nickname in the profile panel at the top right, and your avatar initial updates automatically."
+        ],
+        "keywords": ["guest", "register", "account", "游客", "注册", "账号"]
+      },
+      "create-room": {
+        "question": "How do I create a watch room?",
+        "answer": [
+          "Click Create Room on the home page or in the top navigation, enter a room name and maximum members (2–5), choose whether the room is private, and click create to enter your watch room.",
+          "Once created, you are the host and can invite friends, add videos, and control shared playback."
+        ],
+        "keywords": ["create", "room", "host", "创建", "房间", "房主"]
+      },
+      "room-overview": {
+        "question": "What can I do inside a watch room?",
+        "answer": [
+          "A watch room consists of a top room bar, a player on the left (with video info and playlist), and a member list and real-time chat on the right.",
+          "The host can add or change videos and control playback progress. All members can watch, chat, and adjust volume, playback speed, and fullscreen locally."
+        ],
+        "keywords": ["room", "feature", "watch", "房间", "功能"]
+      },
+      "invite-friends": {
+        "question": "How do I invite my friends?",
+        "answer": [
+          "Click Invite at the top of the room to open the invite dialog. Copy the invitation link or room code (for example R8K2P) and send it to your friends.",
+          "As long as the room is active and has open spots, anyone with the invitation link can join."
+        ],
+        "keywords": ["invite", "link", "code", "邀请", "链接", "房间号"]
+      },
+      "join-room": {
+        "question": "How do I join a room?",
+        "answer": [
+          "Opening an invitation link from a friend takes you directly into the room. You can also enter a room code manually on the Join Room page.",
+          "If the room is closed or full, the page will tell you that you cannot join."
+        ],
+        "keywords": ["join", "code", "room", "加入", "房间号"]
+      },
+      "room-capacity": {
+        "question": "How many people can join one room?",
+        "answer": [
+          "The host sets the room's member limit when creating it, from 2 to 5 people.",
+          "The members panel shows the current count and limit, for example Members (3) / 5. When the room is full, the invite dialog shows Room Full."
+        ],
+        "keywords": ["members", "limit", "capacity", "人数", "上限", "满员"]
+      },
+      "leave-room": {
+        "question": "What happens if I leave the room?",
+        "answer": [
+          "Click Leave Room at the top and confirm to leave the room and return to the home page. If all members leave, the room becomes inactive and stays available for 30 minutes so members can rejoin with the room code or invitation link; after that it closes automatically and cleans up temporary data.",
+          "If the host leaves while other members remain, host permission transfers to another member and the room keeps running. The host can also choose Close Room to close it immediately and invalidate the invitation link."
+        ],
+        "keywords": ["leave", "exit", "inactive", "close", "host transfer", "退出", "关闭房间", "转移房主"]
+      },
+      "video-sources": {
+        "question": "Which video sources can I add?",
+        "answer": [
+          "You can currently add direct links to MP4 or WebM videos by URL, or try the built-in demo video (Frozen).",
+          "When adding a video, the dialog walks through selecting a source, entering the video URL, and previewing and confirming. The video duration and format are detected automatically."
+        ],
+        "keywords": ["video", "url", "mp4", "webm", "source", "demo", "视频", "来源", "演示"]
+      },
+      "video-not-playing": {
+        "question": "Why is my video not playing?",
+        "answer": [
+          "Common causes include an invalid video URL, an unreachable resource, or an unsupported format. Make sure the link ends with .mp4 or .webm and that the browser can access it directly.",
+          "The player will show Video unavailable. The host can click Retry or use Change Video to choose another video."
+        ],
+        "keywords": ["error", "unavailable", "not playing", "failed", "无法播放", "失败"]
+      },
+      "who-controls-playback": {
+        "question": "Why can’t I control playback?",
+        "answer": [
+          "Play, pause, rewind/forward 10 seconds, and the progress bar are shared playback controls that only the host can operate, so every member sees the same position.",
+          "Regular members can still adjust volume, mute, playback speed, fit mode, and fullscreen locally."
+        ],
+        "keywords": ["host", "control", "permission", "权限", "房主", "播放控制"]
+      },
+      "player-controls": {
+        "question": "What playback controls are available?",
+        "answer": [
+          "The player controls include play/pause, rewind 10 seconds, forward 10 seconds, volume and mute, progress bar, current time / total duration, settings, and fullscreen.",
+          "The settings menu supports 1.0x–2.0x playback speed and Contain / Cover fit modes. Subtitles, video quality, and picture-in-picture are planned enhancements and are not available in V0.1."
+        ],
+        "keywords": ["controls", "speed", "fullscreen", "settings", "控制", "倍速", "全屏"]
+      },
+      "add-vs-change": {
+        "question": "What is the difference between Add Video and Change Video?",
+        "answer": [
+          "Add Video appends the new video to the end of the playlist. If the room already has a video playing, the current video and playback state stay unchanged.",
+          "Change Video replaces the currently playing video (or the row you choose from the playlist's more menu). The first video added to an empty room becomes the current video automatically."
+        ],
+        "keywords": ["add", "change", "replace", "playlist", "添加", "更换", "区别"]
+      },
+      "playlist-actions": {
+        "question": "How do I switch or remove a video in the playlist?",
+        "answer": [
+          "The host can click the ⋮ menu on the right of each playlist row to play that video, change it, or remove it from the list.",
+          "If you remove the currently playing video, the system switches to an adjacent video automatically. With no videos left, the room returns to the waiting state."
+        ],
+        "keywords": ["switch", "remove", "playlist", "menu", "切换", "移除"]
+      },
+      "collapse-playlist": {
+        "question": "Can I collapse the playlist?",
+        "answer": [
+          "Yes. Click the circular button at the top right of the playlist to collapse or expand it.",
+          "When collapsed, the playlist title, total video count, and current video name remain visible. When expanded, the full queue is shown; the current video is highlighted in gold and marked Playing, while others show Queued."
+        ],
+        "keywords": ["collapse", "fold", "playlist", "折叠", "收起", "展开"]
+      },
+      "sync-how": {
+        "question": "How does playback synchronization work?",
+        "answer": [
+          "Play, pause, seek, and other host actions are synced to every member in the room, so all devices share the same playback position.",
+          "The player continuously checks the progress difference between members and the host. When it exceeds the threshold, Out of sync appears and the host can click the sync button to realign."
+        ],
+        "keywords": ["sync", "synchronization", "progress", "同步", "进度"]
+      },
+      "out-of-sync": {
+        "question": "Why does it show “Out of sync”?",
+        "answer": [
+          "Network fluctuations or device performance differences may cause your playback position to briefly lag behind or run ahead of the host.",
+          "The host can click the sync button on the player to resync. If the video fails to load, the player shows Load failed, and you can retry or change the video."
+        ],
+        "keywords": ["drift", "out of sync", "lag", "不同步", "延迟"]
+      },
+      "send-chat": {
+        "question": "How do I send a chat message?",
+        "answer": [
+          "Type a message in the Chat panel on the right and press Enter or click send. Each message can be up to 300 characters.",
+          "The emoji button on the right side of the input inserts an emoji quickly. Your messages appear as You, and other members see your nickname."
+        ],
+        "keywords": ["chat", "message", "emoji", "聊天", "消息", "表情"]
+      },
+      "member-status": {
+        "question": "What do the member statuses mean?",
+        "answer": [
+          "A green dot in the member list means online, and gray means offline. The host has a crown icon and the Host label.",
+          "You are shown as You so it is easy to tell which member is you."
+        ],
+        "keywords": ["members", "online", "host", "status", "成员", "在线", "房主"]
+      },
+      "change-nickname": {
+        "question": "Can I change my nickname?",
+        "answer": [
+          "Yes. Click your avatar at the top right to open the profile panel, then choose Edit Profile. Nicknames must be 2–20 characters.",
+          "After saving, the nickname in the navigation bar and the avatar initial update immediately, and Profile Updated appears. Canceling the edit restores your previous nickname."
+        ],
+        "keywords": ["nickname", "profile", "rename", "昵称", "修改"]
+      },
+      "data-privacy": {
+        "question": "Is my data private?",
+        "answer": [
+          "Your guest identity, nickname, and avatar are stored in your browser's local storage. Room members, playback state, and chat messages are used only for real-time collaboration inside the room.",
+          "We do not sell personal information. For more details, please see the Privacy Policy page."
+        ],
+        "keywords": ["privacy", "data", "security", "隐私", "数据", "安全"]
+      },
+      "stored-info": {
+        "question": "What information does Reelunion store?",
+        "answer": [
+          "The platform may process the information needed to provide the service, such as guest ID, nickname, avatar initial, room information, video links, playback progress, and chat messages.",
+          "For full details, open the Privacy page from the footer to read the Reelunion Privacy Policy."
+        ],
+        "keywords": ["storage", "localstorage", "information", "privacy policy", "信息", "存储", "隐私政策"]
+      },
+      "clear-local-data": {
+        "question": "How do I delete my local data?",
+        "answer": [
+          "You can clear this site's local storage data in your browser settings. Once cleared, your guest identity and nickname cannot be recovered.",
+          "On your next visit, the platform will generate a new guest identity."
+        ],
+        "keywords": ["clear", "delete", "cache", "local storage", "清除", "删除", "本地"]
+      },
+      "connection-lost": {
+        "question": "Why did my connection drop, and what happens next?",
+        "answer": [
+          "When the network drops, a Connection Lost banner appears at the top of the room and the app tries to reconnect automatically. While reconnecting, it shows Reconnecting...",
+          "Once the connection is restored, room members, chat, and playback state refresh automatically and Connection Restored appears. If reconnection fails repeatedly, Connection Failed appears and you can click Retry manually."
+        ],
+        "keywords": ["offline", "reconnect", "network", "断线", "重连", "网络"]
+      },
+      "video-unavailable": {
+        "question": "Why does the player show “Video unavailable”?",
+        "answer": [
+          "This usually means the video link is invalid, the resource cannot be reached, or the format is unsupported. Check that the link is a directly accessible MP4 / WebM URL.",
+          "The host can click Retry to reload or use Change Video to pick another video."
+        ],
+        "keywords": ["unavailable", "error", "retry", "video", "不可用", "错误", "重试"]
+      },
+      "stuck-loading": {
+        "question": "The page seems stuck loading — what should I do?",
+        "answer": [
+          "First check that your network connection is working and that the room code is correct (room codes are usually 5 letters and digits).",
+          "If the problem persists, refresh the page to re-enter the room. Room data is restored according to the room's lifecycle."
+        ],
+        "keywords": ["loading", "stuck", "slow", "refresh", "卡住", "加载", "刷新"]
+      }
+    }
+  }
+}

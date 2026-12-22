@@ -1,4 +1,8 @@
+import { useTranslation } from 'react-i18next';
+
 export function Hero() {
+  const { t } = useTranslation();
+
   return (
     <section className="flex w-full flex-col items-center text-center" aria-labelledby="hero-title">
       <ClapperMark />
@@ -11,15 +15,15 @@ export function Hero() {
       </h1>
 
       <p className="mt-[clamp(4px,1.2vh,12px)] text-[clamp(1.1rem,min(2.7vw,4.6vh),1.95rem)] font-semibold italic tracking-wide text-gold-100/95 [text-shadow:0_4px_24px_rgba(0,0,0,0.55)]">
-        Movies bring us together.
+        {t('common.tagline')}
       </p>
 
       <p className="mt-[clamp(6px,1.6vh,12px)] text-[clamp(0.92rem,min(1.5vw,2.9vh),1.08rem)] tracking-[0.08em] text-cream-300">
-        无论相隔多远，都可以一起享受电影时光。
+        {t('home.hero.subtitle')}
       </p>
 
       <p className="mt-[clamp(6px,1.6vh,14px)] hidden max-w-[620px] text-[13px] leading-relaxed text-balance text-cream-400/80 sm:block">
-        创建一个专属观影房间，邀请朋友或伴侣加入，在同一个房间里同步观看视频、分享观影感受。
+        {t('home.hero.description')}
       </p>
     </section>
   );

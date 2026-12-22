@@ -1,0 +1,1066 @@
+{
+  "meta": {
+    "home": "Reelunion · 电影让我们相聚",
+    "createRoom": "创建房间 · Reelunion",
+    "joinRoom": "加入房间 · Reelunion",
+    "about": "关于 Reelunion",
+    "privacy": "隐私政策 · Reelunion",
+    "faq": "常见问题 · Reelunion"
+  },
+  "common": {
+    "brand": "Reelunion",
+    "tagline": "电影让我们相聚。",
+    "home": "首页",
+    "createRoom": "创建房间",
+    "joinRoom": "加入房间",
+    "about": "关于",
+    "privacy": "隐私政策",
+    "faq": "常见问题",
+    "cancel": "取消",
+    "saveChanges": "保存修改",
+    "copy": "复制",
+    "copied": "已复制！",
+    "done": "完成",
+    "retry": "重试",
+    "close": "关闭",
+    "closeDialog": "关闭弹窗",
+    "dismissToast": "关闭提示",
+    "backToHome": "返回首页",
+    "you": "你",
+    "host": "房主",
+    "guest": "游客"
+  },
+  "language": {
+    "label": "语言",
+    "switch": "切换语言",
+    "zh-CN": "简体中文",
+    "en-US": "English"
+  },
+  "nav": {
+    "aria": "主导航",
+    "home": "首页",
+    "createRoom": "创建房间",
+    "joinRoom": "加入房间"
+  },
+  "userMenu": {
+    "openProfile": "当前游客 {{nickname}}，打开个人资料",
+    "profile": "个人资料",
+    "guestStatus": "游客 · 无需注册账号",
+    "welcome": "欢迎来到 Reelunion，祝你观影愉快！",
+    "editProfile": "编辑资料",
+    "editing": "编辑中",
+    "displayName": "显示名称",
+    "displayNamePlaceholder": "输入你的显示名称",
+    "nicknameHint": "2–20 个字符，头像会自动更新。",
+    "profileUpdated": "资料已更新",
+    "aboutReelunion": "关于 Reelunion"
+  },
+  "validation": {
+    "nicknameEmpty": "昵称不能为空",
+    "nicknameTooShort": "昵称至少需要 {{min}} 个字符",
+    "nicknameTooLong": "昵称最多 {{max}} 个字符",
+    "roomNameTooLong": "房间名称最多 {{max}} 个字符",
+    "roomCodeRequired": "请输入房间号",
+    "roomCodeInvalid": "房间号格式不正确",
+    "videoUrlRequired": "请输入视频地址",
+    "videoUrlUnsupported": "暂不支持该视频来源，请输入有效的视频地址",
+    "inviteLinkInvalid": "邀请链接无效，请检查链接是否正确",
+    "messageEmpty": "消息内容不能为空",
+    "messageTooLong": "消息最多 {{max}} 个字符"
+  },
+  "home": {
+    "hero": {
+      "subtitle": "无论相隔多远，都可以一起享受电影时光。",
+      "description": "创建一个专属观影房间，邀请朋友或伴侣加入，在同一个房间里同步观看视频、分享观影感受。"
+    },
+    "actions": {
+      "aria": "房间操作",
+      "createTitle": "创建房间",
+      "createDesc": "创建一个新的私人观影空间",
+      "joinTitle": "加入房间",
+      "joinDesc": "输入房间号，与朋友一起观看",
+      "roomCodeLabel": "房间号",
+      "roomCodePlaceholder": "输入房间号",
+      "join": "加入",
+      "joining": "加入中"
+    },
+    "footer": "Reelunion · {{tagline}}"
+  },
+  "create": {
+    "title": "创建房间",
+    "tagline": "你的电影之夜，从这里开始。",
+    "subtitle": "创建一个房间，邀请朋友一起观看电影。",
+    "settingsTitle": "房间设置",
+    "settingsSubtitle": "设置你的房间信息",
+    "roomName": "房间名称",
+    "roomNamePlaceholder": "我的电影之夜",
+    "roomNameHint": "给你的房间起个名字。",
+    "maxMembers": "最大人数",
+    "peopleCount": "{{n}} 人",
+    "maxMembersHint": "包括房主在内的房间总人数。",
+    "privateRoom": "私人房间",
+    "privateDesc": "仅通过邀请或房间号加入",
+    "publicDesc": "公开房间 — 任何拥有房间号的人都可以加入",
+    "creating": "正在创建…",
+    "submit": "创建房间"
+  },
+  "join": {
+    "title": "加入房间",
+    "tagline": "好电影，一起看才更精彩。",
+    "subtitle": "输入房间号，与朋友一起享受电影时光。",
+    "roomCode": "房间号",
+    "roomCodePlaceholder": "输入房间号（例如 R8K2P）",
+    "join": "加入房间",
+    "joining": "正在加入…",
+    "or": "或",
+    "viaInviteLink": "通过邀请链接加入",
+    "inviteLinkLabel": "邀请链接",
+    "inviteLinkPlaceholder": "粘贴链接（例如 https://reelunion.app/room/R8K2P）",
+    "useLink": "使用链接",
+    "inviteLinkHint": "粘贴好友分享的邀请链接，系统会自动识别其中的房间号并加入。"
+  },
+  "room": {
+    "errors": {
+      "ROOM_NOT_FOUND": "未找到该房间",
+      "ROOM_CLOSED": "该房间已关闭",
+      "ROOM_FULL": "该房间人数已满",
+      "FORBIDDEN": "仅房主可以执行该操作",
+      "INVALID_VIDEO": "未找到该视频",
+      "INVALID_MESSAGE": "消息内容无效"
+    },
+    "header": {
+      "homeAria": "Reelunion 首页",
+      "breadcrumbAria": "房间路径",
+      "backHome": "返回首页",
+      "roomLabel": "房间 {{code}}",
+      "copyCode": "复制房间号",
+      "codeCopied": "房间号已复制 · {{code}}",
+      "codeCopyFailed": "复制失败，请手动复制房间号",
+      "connectionStatus": "连接状态：{{status}}",
+      "invite": "邀请",
+      "inviteTitle": "邀请好友加入房间",
+      "leaveRoom": "退出房间",
+      "leaveRoomTitle": "退出房间",
+      "hostTitle": "你是本房间的房主"
+    },
+    "connection": {
+      "connecting": "连接中",
+      "connected": "已连接",
+      "disconnected": "已断开",
+      "reconnecting": "重连中",
+      "failed": "已断开",
+      "restoredToast": "连接已恢复 · 你回来了！房间信息已同步。",
+      "failedTitle": "连接失败",
+      "failedDesc": "无法重新连接到你的观影房间。",
+      "reconnectingTitle": "正在重新连接…",
+      "reconnectingDesc": "正在重新连接到你的观影房间。",
+      "lostTitle": "连接已断开",
+      "lostDesc": "网络连接已中断，正在尝试重新连接…"
+    },
+    "page": {
+      "entering": "正在进入房间…",
+      "errorTitle": "无法进入房间",
+      "errorFallback": "房间暂时无法访问",
+      "asideAria": "成员与聊天"
+    },
+    "footer": {
+      "tagline": "一起观影更美好"
+    },
+    "leave": {
+      "title": "退出房间？",
+      "hostDescWithMembers": "你是房主。退出后将自动把房主权限转移给其他成员，房间继续运行；你也可以选择立即关闭房间，所有成员将被移出。",
+      "hostDescAlone": "你是房间内唯一的成员。退出后房间将进入等待清理状态，30 分钟内可重新加入，超时后自动关闭；你也可以选择立即关闭房间。",
+      "memberDesc": "退出后你将离开当前房间。如果所有成员都离开，房间会保留 30 分钟，期间可重新加入；超时后自动关闭。",
+      "closeRoom": "关闭房间",
+      "leaveRoom": "退出房间"
+    },
+    "toasts": {
+      "roomClosed": "房间已关闭",
+      "leftRoom": "已退出房间",
+      "hostTransferred": "已退出房间 · 房主已转移给 {{name}}",
+      "roomInactive": "已退出房间 · 房间将在 30 分钟后自动关闭",
+      "closeRoomFailed": "关闭房间失败，请重试",
+      "roomCreated": "房间创建成功 · 房间号 {{code}}",
+      "roomCreateFailed": "创建房间失败，请稍后重试",
+      "alreadyInRoom": "你已经在该房间中 · {{code}}",
+      "joinedRoom": "已加入房间 · {{code}}",
+      "joinFailed": "网络连接失败，请重试",
+      "playSyncFailed": "播放同步失败，请重试",
+      "pauseSyncFailed": "暂停同步失败，请重试",
+      "videoAdded": "视频已添加到播放列表",
+      "videoReplaced": "视频已更新，房间成员将同步加载新视频",
+      "videoAddFailed": "视频添加失败，请稍后重试",
+      "videoSelectedFailed": "切换视频失败，请重试",
+      "videoRemoved": "视频已从播放列表移除",
+      "videoRemoveFailed": "移除视频失败，请重试",
+      "messageSendFailed": "消息发送失败，请重试",
+      "leaveFailed": "退出房间失败，请重试",
+      "synced": "已同步到最新播放进度"
+    },
+    "stage": {
+      "aria": "视频播放区"
+    },
+    "player": {
+      "members_one": "{{count}} 位成员",
+      "members_other": "{{count}} 位成员",
+      "loadingVideo": "正在加载视频…",
+      "buffering": "缓冲中…",
+      "unavailable": "视频不可用",
+      "unavailableDesc": "视频地址无效、无法访问或格式不支持，请检查链接后重试。",
+      "changeVideo": "更换视频",
+      "syncToLatest": "同步到最新播放进度",
+      "outOfSync": "进度不同步 · {{members}}",
+      "outOfSyncShort": "进度不同步",
+      "loadFailed": "加载失败",
+      "syncing": "同步中…",
+      "inSync": "已同步",
+      "quality": "画质选择",
+      "qualityTitle": "画质选择暂未开放（取决于视频源）",
+      "play": "播放",
+      "hostOnlyPlay": "仅房主可控制播放",
+      "waitingTitle": "等待添加视频",
+      "waitingDesc": "等待房主添加视频，添加后将自动同步给所有成员",
+      "addVideo": "添加视频",
+      "waitingMemberHint": "你可以在右侧聊天区与大家交流"
+    },
+    "controls": {
+      "progress": "播放进度",
+      "progressHostTitle": "拖动调整播放进度",
+      "progressMemberTitle": "仅房主可调整播放进度",
+      "unmute": "取消静音",
+      "mute": "静音",
+      "volume": "音量",
+      "rewind10": "快退 10 秒",
+      "forward10": "前进 10 秒",
+      "hostOnly": "仅房主可控制播放",
+      "pause": "暂停",
+      "play": "播放",
+      "subtitles": "字幕",
+      "subtitlesTitle": "字幕功能暂未开放",
+      "settings": "播放设置",
+      "speed": "播放速度",
+      "fit": "画面适配",
+      "fitContain": "适应",
+      "fitCover": "填充",
+      "source": "播放来源",
+      "localOnly": "倍速与画面适配仅对当前设备生效",
+      "exitPip": "退出画中画",
+      "pip": "画中画",
+      "pipUnsupported": "当前视频源或浏览器不支持画中画",
+      "exitFullscreen": "退出全屏",
+      "fullscreen": "全屏播放"
+    },
+    "info": {
+      "aria": "当前视频信息",
+      "noVideo": "还没有视频",
+      "untitledVideo": "未命名视频",
+      "addedBy": "添加人：{{name}}",
+      "waitingHost": "等待房主添加视频",
+      "hostOnlyChange": "仅房主可以更换视频",
+      "changeVideoTitle": "更换当前视频",
+      "changeVideo": "更换视频"
+    },
+    "playlist": {
+      "aria": "播放列表",
+      "title": "播放列表",
+      "count_one": "{{count}} 个视频",
+      "count_other": "{{count}} 个视频",
+      "noPlaying": "没有正在播放的视频",
+      "addTitle": "添加新视频到播放列表",
+      "addHostOnly": "仅房主可以添加视频",
+      "addVideo": "添加视频",
+      "collapse": "收起播放列表",
+      "expand": "展开播放列表",
+      "emptyHost": "还没有视频，点击「添加视频」添加第一个视频",
+      "emptyMember": "等待房主添加视频",
+      "addedBy": "{{format}} · {{duration}} · 添加人：{{name}}",
+      "playing": "播放中",
+      "queued": "排队中",
+      "moreActionsAria": "{{title}} 更多操作",
+      "moreActions": "更多操作",
+      "moreActionsHostOnly": "仅房主可以管理播放列表",
+      "playThis": "播放此视频",
+      "changeVideo": "更换视频",
+      "remove": "移出列表"
+    },
+    "members": {
+      "aria": "房间成员",
+      "title": "成员（{{n}}）",
+      "limitTitle": "当前成员 {{n}} 人，上限 {{max}} 人",
+      "online": "在线",
+      "offline": "离线"
+    },
+    "chat": {
+      "aria": "实时聊天",
+      "title": "聊天",
+      "logAria": "聊天消息",
+      "emptyLine1": "还没有消息",
+      "emptyLine2": "和大家打个招呼吧",
+      "inputLabel": "聊天消息",
+      "placeholder": "说点什么…",
+      "insertEmoji": "插入表情",
+      "send": "发送消息"
+    },
+    "addVideo": {
+      "addTitle": "添加视频",
+      "changeTitle": "更换视频",
+      "subtitle": "为你的房间选择一个视频来源。",
+      "demoDescription": "一个关于爱、勇气与家庭力量的故事。",
+      "loadFailed": "视频加载失败，请检查链接是否有效，或尝试其他视频来源。",
+      "step1": "选择来源",
+      "comingSoon": "即将上线",
+      "step2": "输入视频地址",
+      "urlHint": "输入可在浏览器中直接播放的视频地址。",
+      "tryDemo": "试用演示视频（Frozen）",
+      "step3": "预览并确认",
+      "previewInvalid": "输入有效的视频地址后在此预览。",
+      "previewPrompt": "在上方输入视频地址后在此预览。",
+      "checking": "正在检查视频来源…",
+      "hostOnlyHint": "仅房主可以添加或更换视频。",
+      "adding": "正在添加…",
+      "replace": "更换视频",
+      "addToRoom": "添加到房间",
+      "resolutionUnknown": "未知分辨率",
+      "ready": "视频已准备好，可以添加！",
+      "directLinkDesc": "来自 {{hostname}} 的视频直链。",
+      "sources": {
+        "url": {
+          "label": "视频地址",
+          "hint": "MP4 / WebM",
+          "badge": "推荐"
+        },
+        "youtube": {
+          "label": "YouTube",
+          "hint": "官方播放器",
+          "badge": "即将上线"
+        },
+        "hls": {
+          "label": "HLS 流",
+          "hint": "M3U8 来源",
+          "badge": "即将上线"
+        },
+        "screen": {
+          "label": "屏幕共享",
+          "hint": "共享你的屏幕",
+          "badge": "即将上线"
+        }
+      }
+    },
+    "invite": {
+      "title": "邀请好友",
+      "subtitle": "邀请大家一起来享受电影之夜。",
+      "yourRoom": "你的观影房间",
+      "members": "{{used}} / {{max}} 位成员",
+      "statusClosed": "房间已关闭",
+      "statusFull": "房间已满",
+      "statusActive": "房间活跃",
+      "linkTitle": "邀请链接",
+      "linkDesc": "把这条链接分享给朋友，即可加入房间。",
+      "linkAria": "邀请链接",
+      "copyLinkTitle": "复制邀请链接",
+      "copyLinkDisabledTitle": "房间已关闭，邀请链接已失效",
+      "copy": "复制",
+      "copiedToClipboard": "已复制到剪贴板！",
+      "copyLinkFailed": "复制失败，请手动选中上方链接复制",
+      "codeTitle": "房间号",
+      "enterManually": "手动输入",
+      "codeAria": "房间号",
+      "copyCodeTitle": "复制房间号",
+      "copyCodeDisabledTitle": "房间已关闭",
+      "copied": "已复制！",
+      "copyCode": "复制房间号",
+      "copyCodeFailed": "复制失败，请手动选中上方房间号复制",
+      "codeDesc": "把房间号分享给需要手动加入的朋友。",
+      "reminderTitle": "温馨提示",
+      "reminderActive": "只要房间仍处于活跃状态且还有空位，任何拿到邀请链接的人都可以加入。",
+      "reminderClosed": "该房间已关闭，邀请链接已失效。",
+      "reminderFull": "该房间目前已满，有空位后新成员才能加入。"
+    }
+  },
+  "format": {
+    "duration": {
+      "hm": "{{hours}} 小时 {{minutes}} 分钟",
+      "ms": "{{minutes}} 分 {{seconds}} 秒",
+      "s": "{{seconds}} 秒"
+    }
+  },
+  "about": {
+    "badge": "关于 Reelunion",
+    "heroTitle1": "不只是观影，",
+    "heroTitle2": "更是彼此相伴。",
+    "tagline": "电影让我们相聚。",
+    "heroDesc": "一个为电影、时刻与真挚连接而生的共享空间。",
+    "story": {
+      "label": "我们的故事",
+      "title": "电影，一起看才更美好。",
+      "p1": "电影不仅是屏幕上的画面，也是人与人之间分享的时刻。",
+      "p2": "有时，你想和远方的朋友一起看一部电影。",
+      "p3": "有时，你只是希望有人陪你度过一个普通的夜晚。",
+      "p4": "Reelunion 希望让这些时刻变得简单。"
+    },
+    "oneRoom": {
+      "title": "一个房间，一部电影，所有人在一起。",
+      "desc": "Reelunion 是一个面向情侣和朋友的在线同步观影空间。",
+      "features": {
+        "syncTitle": "同步观影",
+        "syncDesc": "同步播放、暂停和进度。",
+        "privateTitle": "私人房间",
+        "privateDesc": "创建私人房间，邀请朋友加入。",
+        "playlistTitle": "共享播放列表",
+        "playlistDesc": "将喜欢的视频加入共同播放列表。",
+        "chatTitle": "实时聊天",
+        "chatDesc": "一边观影，一边分享感受。"
+      }
+    },
+    "mockup": {
+      "playlist": "播放列表 · 3 个视频",
+      "addVideo": "+ 添加视频",
+      "playing": "播放中",
+      "queued": "排队中",
+      "members": "成员（3）",
+      "you": "你",
+      "chat": "聊天",
+      "chatMessage1": "这部电影太好看了！",
+      "chatMessage2": "喜欢这个动画！"
+    },
+    "howItWorks": {
+      "label": "使用方式",
+      "step1Title": "创建房间",
+      "step1Desc": "创建一个私人房间，准备好你的电影之夜。",
+      "step2Title": "邀请好友",
+      "step2Desc": "复制邀请链接，让朋友加入你的房间。",
+      "step3Title": "一起观影",
+      "step3Desc": "同步观看视频、聊天、分享，一起享受电影时光。"
+    },
+    "philosophy": {
+      "label": "我们的理念",
+      "title": "即使相隔千里，也让彼此更靠近一点。",
+      "p1": "好电影会创造回忆。",
+      "p2": "而分享，让这些回忆更加美好。",
+      "p3": "即使相隔很远，也可以共享同一段时光。",
+      "p4": "我们相信，电影让故事发生，而陪伴让故事变得更加特别。"
+    },
+    "cta": {
+      "title": "下一场电影之夜，从这里开始。",
+      "desc": "带上你最喜欢的人，选一部电影，享受此刻。",
+      "button": "创建房间"
+    }
+  },
+  "privacy": {
+    "badge": "隐私与安全",
+    "title": "隐私政策",
+    "subtitle": "我们如何保护你的信息",
+    "intro": "你的隐私很重要。我们相信一起观影应当安全而简单。",
+    "lastUpdated": "最后更新：2026-12-22",
+    "glanceTitle": "隐私速览",
+    "glance": {
+      "guestTitle": "游客优先",
+      "guestDesc": "无需注册即可使用游客身份。",
+      "dataTitle": "最小化数据",
+      "dataDesc": "仅处理提供服务所需的信息。",
+      "protectionTitle": "数据保护",
+      "protectionDesc": "采取合理措施保护数据。",
+      "controlTitle": "用户掌控",
+      "controlDesc": "可以管理本地保存的昵称等信息。"
+    },
+    "tocTitle": "本页目录",
+    "tocAria": "本页目录",
+    "introParagraphs": [
+      "欢迎使用 Reelunion（以下简称「我们」或「本平台」）。",
+      "Reelunion 是一个面向朋友和情侣的在线同步观影平台，用户可以创建私人观影房间、邀请其他成员、同步观看视频并进行实时交流。",
+      "我们重视用户的隐私与个人信息保护。本隐私政策旨在说明，当您访问或使用 Reelunion 时，我们可能处理哪些信息、如何使用这些信息，以及您可以如何管理自己的信息。",
+      "使用 Reelunion 即表示您已阅读本隐私政策。对于依法需要取得单独同意的个人信息处理活动，我们将按照适用法律另行征求您的同意。"
+    ],
+    "sections": [
+      {
+        "id": "collect",
+        "title": "1. 我们收集哪些信息",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "为了提供基本的观影服务，我们可能处理以下信息。"
+          }
+        ],
+        "subsections": [
+          {
+            "title": "1.1 游客身份信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Reelunion V0.1 支持游客模式，无需注册账号即可使用。"
+              },
+              {
+                "type": "p",
+                "text": "在您首次访问时，平台可能生成并保存："
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "游客用户标识符（User ID）。",
+                  "游客昵称。",
+                  "根据昵称生成的头像标识。",
+                  "浏览器本地保存的用户偏好设置。"
+                ]
+              },
+              {
+                "type": "p",
+                "text": "这些信息用于识别当前游客身份、显示成员信息以及维持观影体验。"
+              }
+            ]
+          },
+          {
+            "title": "1.2 房间信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "当您创建或加入观影房间时，平台可能处理："
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "房间标识符和房间邀请码。",
+                  "房间名称及房间状态。",
+                  "房间成员及其在线状态。",
+                  "成员加入和退出房间的相关记录。"
+                ]
+              },
+              {
+                "type": "p",
+                "text": "这些信息用于房间管理和多人实时协作。"
+              }
+            ]
+          },
+          {
+            "title": "1.3 视频与播放信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "当您向观影房间添加视频时，平台可能处理："
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "用户提交的视频链接。",
+                  "视频名称及基本媒体信息。",
+                  "播放列表信息。",
+                  "当前播放状态和播放进度。",
+                  "视频切换及播放同步所需的数据。"
+                ]
+              },
+              {
+                "type": "p",
+                "text": "Reelunion 不会仅因您提交视频链接，就自动获得该视频的所有权或内容使用权。"
+              },
+              {
+                "type": "p",
+                "text": "请确保您有权访问和分享所提交的视频资源。"
+              }
+            ]
+          },
+          {
+            "title": "1.4 聊天信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "当您使用房间聊天功能时，平台会处理您主动发送的消息，包括："
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "消息文本。",
+                  "发送者昵称及身份标识。",
+                  "消息发送时间。",
+                  "所属观影房间信息。"
+                ]
+              },
+              {
+                "type": "p",
+                "text": "这些信息用于向房间成员传递实时消息。"
+              }
+            ]
+          },
+          {
+            "title": "1.5 技术与连接信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "为保证平台正常运行、安全性及故障排查，部署后的服务可能处理必要的技术信息，例如："
+              },
+              {
+                "type": "ul",
+                "items": [
+                  "IP 地址。",
+                  "浏览器类型和版本。",
+                  "设备及操作系统信息。",
+                  "网络连接状态。",
+                  "服务请求和错误日志。"
+                ]
+              },
+              {
+                "type": "p",
+                "text": "实际收集范围取决于服务器、托管服务及日志系统的配置。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "use",
+        "title": "2. 我们如何使用这些信息",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "我们仅在提供、维护和改进服务所需的范围内使用相关信息，主要包括："
+          },
+          {
+            "type": "ul",
+            "items": [
+              "创建和管理观影房间。",
+              "识别游客身份及显示成员信息。",
+              "处理邀请链接和房间加入请求。",
+              "加载视频及管理播放列表。",
+              "实现播放、暂停和进度同步。",
+              "提供实时聊天和成员状态更新。",
+              "处理网络异常及恢复连接。",
+              "排查技术问题并维护平台安全。"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "我们不会将用户信息用于与上述目的无关的用途，除非获得必要授权或具有其他合法处理依据。"
+          }
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "3. 信息存储与保留",
+        "subsections": [
+          {
+            "title": "3.1 浏览器本地存储",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "Reelunion 游客身份资料可以保存在您的浏览器本地存储中（例如 localStorage），以便您刷新页面或重新打开浏览器后恢复昵称和游客身份。"
+              },
+              {
+                "type": "p",
+                "text": "清除浏览器数据、使用无痕模式或更换设备，可能导致本地身份信息无法恢复。"
+              }
+            ]
+          },
+          {
+            "title": "3.2 房间数据",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "房间信息、成员状态、播放列表和实时播放状态由平台服务端处理。"
+              },
+              {
+                "type": "p",
+                "text": "具体保存时间取决于房间生命周期和服务端存储配置。对于 V0.1 的临时房间数据，服务器重启也可能导致相关数据丢失。"
+              }
+            ]
+          },
+          {
+            "title": "3.3 聊天消息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "聊天消息的保留时间取决于房间生命周期和实际部署的数据存储方案。我们将在正式启用持久化聊天记录时明确相应的保留规则。"
+              }
+            ]
+          },
+          {
+            "title": "3.4 日志信息",
+            "blocks": [
+              {
+                "type": "p",
+                "text": "服务器可能保留必要的运行日志、安全日志和错误日志，用于服务维护、故障排查和安全防护。具体保留期限以实际运营配置为准。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sharing",
+        "title": "4. 信息共享与披露",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "我们不会随意出售用户个人信息。"
+          },
+          {
+            "type": "p",
+            "text": "在以下必要情形下，相关信息可能被处理或披露："
+          },
+          {
+            "type": "ul",
+            "items": [
+              "服务提供商：为实现网站托管、服务器运行、网络通信和安全防护，可能需要使用相关技术服务商。",
+              "房间成员：您的昵称、头像和主动发送的聊天消息可能向同一观影房间的其他成员展示。",
+              "法律要求：根据适用法律法规、司法程序或有权机关的合法要求披露必要信息。",
+              "安全保护：为保护平台、用户或公众的合法权益，在具有合法依据的情况下采取必要措施。"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "我们会尽可能限制共享信息的范围。"
+          }
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "5. Cookie 与本地存储",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Reelunion 可能使用浏览器本地存储技术，以维持游客身份、保存用户偏好和改善使用体验。"
+          },
+          {
+            "type": "p",
+            "text": "本地存储与 Cookie 并不完全相同。"
+          },
+          {
+            "type": "p",
+            "text": "您可以通过浏览器设置清除相关数据，但清除后可能需要重新生成游客身份。"
+          },
+          {
+            "type": "p",
+            "text": "如果未来引入分析工具、广告服务或其他 Cookie 技术，我们将根据实际使用情况更新本政策，并在法律要求时提供相应的选择机制。"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "title": "6. 您如何管理自己的信息",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "在现有游客模式下，您可以："
+          },
+          {
+            "type": "ul",
+            "items": [
+              "修改自己的游客昵称。",
+              "查看当前展示的头像和昵称。",
+              "通过浏览器设置清除本地保存的游客资料。",
+              "主动退出当前观影房间。",
+              "停止发送聊天消息或继续使用平台。"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "如您希望查询、更正或删除由平台服务端保存的相关个人信息，可以通过本政策提供的联系方式与我们联系。"
+          },
+          {
+            "type": "p",
+            "text": "对于相关请求，我们将在适用法律要求的范围内进行处理。"
+          }
+        ]
+      },
+      {
+        "id": "minors",
+        "title": "7. 未成年人隐私",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Reelunion 并非专门面向儿童设计的平台。"
+          },
+          {
+            "type": "p",
+            "text": "如果您是未成年人，请在监护人的指导下使用本服务。"
+          },
+          {
+            "type": "p",
+            "text": "如果我们发现未经适当授权处理了依法需要监护人同意的未成年人个人信息，将根据适用法律采取相应措施。"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "title": "8. 信息安全",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "我们会根据服务实际情况采取合理的技术和管理措施，保护信息免受未经授权的访问、披露、修改或丢失。"
+          },
+          {
+            "type": "p",
+            "text": "但互联网传输和电子存储无法保证绝对安全。我们无法承诺任何系统在所有情况下都不会发生安全事件。"
+          }
+        ]
+      },
+      {
+        "id": "updates",
+        "title": "9. 隐私政策的更新",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "随着 Reelunion 功能、技术架构和服务范围的发展，本隐私政策可能进行调整。"
+          },
+          {
+            "type": "p",
+            "text": "更新后，我们会修改页面中的最后更新日期，并在适当情况下通过网站公告或其他合理方式通知用户。"
+          },
+          {
+            "type": "p",
+            "text": "重大变更将根据适用法律履行必要的告知和同意程序。"
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "10. 联系我们",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "如果您对本隐私政策、个人信息处理或数据管理有任何疑问，可以通过以下方式联系我们："
+          },
+          {
+            "type": "ul",
+            "items": [
+              "产品名称：Reelunion",
+              "隐私联系邮箱：Zhoozie@163.com"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "我们会在适用法律要求的范围内回应您的隐私相关请求。"
+          }
+        ]
+      }
+    ],
+    "closingTagline": "电影让我们相聚。"
+  },
+  "faq": {
+    "heroBadge": "帮助中心",
+    "heroTitle": "有什么可以帮你？",
+    "heroSubtitle": "查找关于 Reelunion 的常见问题解答。",
+    "searchLabel": "搜索问题",
+    "searchPlaceholder": "搜索问题…",
+    "clearSearch": "清空搜索",
+    "categoriesTitle": "按分类浏览",
+    "categoriesAria": "问题分类",
+    "listAria": "常见问题列表",
+    "searchResults": "搜索结果（{{count}}）",
+    "popularQuestions": "热门问题",
+    "noResultsTitle": "未找到相关答案",
+    "noResultsDesc": "试试其他关键词，或清除当前筛选条件。",
+    "clearFilters": "清除筛选",
+    "contactTitle": "还需要帮助？",
+    "contactDesc": "没有找到你想要的答案？",
+    "contactButton": "联系支持",
+    "categories": {
+      "getting-started": "入门指南",
+      "rooms-invitations": "房间与邀请",
+      "video-playback": "视频播放",
+      "playlist": "播放列表",
+      "playback-sync": "播放同步",
+      "chat-members": "聊天与成员",
+      "privacy-security": "隐私与安全",
+      "troubleshooting": "故障排查"
+    },
+    "items": {
+      "need-account": {
+        "question": "使用 Reelunion 需要注册账号吗？",
+        "answer": [
+          "不需要注册。Reelunion V0.1 采用游客模式，首次访问时会自动生成游客身份、昵称和首字母头像，保存在浏览器本地。",
+          "你可以在右上角的个人资料面板中修改昵称，修改后头像首字母会同步更新。"
+        ],
+        "keywords": ["guest", "register", "游客", "注册", "账号"]
+      },
+      "create-room": {
+        "question": "如何创建观影房间？",
+        "answer": [
+          "在首页或顶部导航点击「创建房间」，填写房间名称、人数上限（2–5 人）并选择是否公开，然后点击创建即可进入观影房间。",
+          "创建成功后你就是房主，可以邀请好友、添加视频并控制共享播放。"
+        ],
+        "keywords": ["create", "room", "创建", "房间", "房主"]
+      },
+      "room-overview": {
+        "question": "在观影房间里可以做什么？",
+        "answer": [
+          "观影房间由顶部房间栏、左侧播放器（含视频信息与播放列表）、右侧成员列表和实时聊天组成。",
+          "房主可以添加或更换视频、控制播放进度；所有成员都可以观看、聊天，并在本地调整音量、倍速与全屏。"
+        ],
+        "keywords": ["room", "feature", "房间", "功能"]
+      },
+      "invite-friends": {
+        "question": "如何邀请好友？",
+        "answer": [
+          "在房间顶部点击「邀请」打开邀请弹窗，可以一键复制邀请链接或房间号（例如 R8K2P），发送给朋友即可。",
+          "只要房间仍处于活跃状态且还有空位，任何拿到邀请链接的人都可以加入。"
+        ],
+        "keywords": ["invite", "link", "邀请", "链接", "房间号"]
+      },
+      "join-room": {
+        "question": "如何加入房间？",
+        "answer": [
+          "打开朋友发来的邀请链接会直接进入对应房间；也可以在「加入房间」页面手动输入房间号加入。",
+          "如果房间已关闭或人数已满，页面会提示无法加入。"
+        ],
+        "keywords": ["join", "code", "加入", "房间号"]
+      },
+      "room-capacity": {
+        "question": "一个房间可以容纳多少人？",
+        "answer": [
+          "每个房间的人数上限由房主在创建时设置，支持 2–5 人。",
+          "成员面板会显示当前人数与上限，例如「成员（3）/ 5」；达到上限后，邀请弹窗会显示「房间已满」。"
+        ],
+        "keywords": ["members", "limit", "人数", "上限", "满员"]
+      },
+      "leave-room": {
+        "question": "退出房间会发生什么？",
+        "answer": [
+          "点击顶部「退出房间」并确认后会退出当前房间并返回首页。如果所有成员都离开，房间会进入等待清理状态并保留 30 分钟，期间可通过房间号或邀请链接重新加入，超时后自动关闭并清理临时数据。",
+          "如果房主退出但仍有其他成员，房主权限会自动转移给其他成员，房间继续运行；房主也可以选择「关闭房间」立即关闭，邀请链接会同时失效。"
+        ],
+        "keywords": ["leave", "exit", "inactive", "退出", "关闭房间", "转移房主"]
+      },
+      "video-sources": {
+        "question": "可以添加哪些视频来源？",
+        "answer": [
+          "目前支持通过视频地址添加 MP4 或 WebM 格式的直接链接，也可以先试用内置的演示视频（Frozen）。",
+          "添加视频时，弹窗会依次完成选择来源、输入视频地址和预览确认，并自动读取视频时长与格式。"
+        ],
+        "keywords": ["video", "url", "mp4", "webm", "视频", "来源", "演示"]
+      },
+      "video-not-playing": {
+        "question": "为什么视频无法播放？",
+        "answer": [
+          "常见原因包括视频地址无效、资源无法访问或格式不受支持。请确认链接以 .mp4 或 .webm 结尾，并且浏览器可以直接访问该资源。",
+          "播放器会显示「视频不可用」，房主可以点击「重试」重新加载，或通过「更换视频」更换视频。"
+        ],
+        "keywords": ["error", "unavailable", "not playing", "无法播放", "失败"]
+      },
+      "who-controls-playback": {
+        "question": "为什么我不能控制播放？",
+        "answer": [
+          "播放、暂停、快退/前进 10 秒与进度条属于共享播放控制，仅房主可以操作，以保证所有成员看到同一进度。",
+          "普通成员仍然可以在本地调整音量、静音、倍速、画面适配和全屏。"
+        ],
+        "keywords": ["host", "control", "权限", "房主", "播放控制"]
+      },
+      "player-controls": {
+        "question": "播放器有哪些控制功能？",
+        "answer": [
+          "播放器底部提供播放/暂停、快退 10 秒、前进 10 秒、音量与静音、进度条、当前时间/总时长、设置和全屏。",
+          "设置菜单支持 1.0x–2.0x 倍速以及「适应 / 填充」画面适配。字幕、画质选择和画中画属于后续增强功能，V0.1 暂未开放。"
+        ],
+        "keywords": ["controls", "speed", "fullscreen", "控制", "倍速", "全屏"]
+      },
+      "add-vs-change": {
+        "question": "「添加视频」和「更换视频」有什么区别？",
+        "answer": [
+          "「添加视频」会把新视频追加到播放列表末尾；如果房间里已经有正在播放的视频，当前视频和播放状态保持不变。",
+          "「更换视频」会替换当前播放的视频（或在播放列表某一行的更多操作中替换该行）。空房间添加的第一个视频会自动成为当前播放视频。"
+        ],
+        "keywords": ["add", "change", "replace", "添加", "更换", "区别"]
+      },
+      "playlist-actions": {
+        "question": "如何切换或移除播放列表中的视频？",
+        "answer": [
+          "房主可以点击播放列表每一行右侧的 ⋮ 菜单，选择「播放此视频」「更换视频」或「移出列表」。",
+          "如果移出的是当前正在播放的视频，系统会自动切换到相邻的视频；没有剩余视频时会回到等待状态。"
+        ],
+        "keywords": ["switch", "remove", "playlist", "切换", "移除"]
+      },
+      "collapse-playlist": {
+        "question": "可以收起播放列表吗？",
+        "answer": [
+          "可以。点击播放列表右上角的圆形按钮即可收起或展开。",
+          "收起后会保留播放列表标题、视频总数和当前播放视频名称，展开后显示完整队列；当前播放视频会以金色高亮并标记为「播放中」，其余视频显示「排队中」。"
+        ],
+        "keywords": ["collapse", "fold", "折叠", "收起", "展开"]
+      },
+      "sync-how": {
+        "question": "播放同步是如何工作的？",
+        "answer": [
+          "房主的播放、暂停、跳转等操作会同步给房间内所有成员，所有设备共享同一播放进度。",
+          "播放器会持续检测成员与房主之间的进度差异，超过阈值时会提示「进度不同步」，房主可以点击同步按钮重新对齐。"
+        ],
+        "keywords": ["sync", "synchronization", "同步", "进度"]
+      },
+      "out-of-sync": {
+        "question": "为什么显示「进度不同步」？",
+        "answer": [
+          "网络波动或设备性能差异可能导致你的播放进度短暂落后或超前于房主。",
+          "房主可以点击播放器上的同步按钮重新同步；如果视频加载失败，播放器会显示「加载失败」，可以重试或更换视频。"
+        ],
+        "keywords": ["drift", "out of sync", "不同步", "延迟"]
+      },
+      "send-chat": {
+        "question": "如何发送聊天消息？",
+        "answer": [
+          "在右侧「聊天」面板输入消息后按 Enter 或点击发送即可，每条消息最长 300 个字符。",
+          "输入框右侧的表情按钮可以快速插入表情；你的消息会以「你」显示，其他成员会看到你的昵称。"
+        ],
+        "keywords": ["chat", "message", "emoji", "聊天", "消息", "表情"]
+      },
+      "member-status": {
+        "question": "成员状态分别代表什么？",
+        "answer": [
+          "成员列表中的绿色圆点表示在线，灰色表示离线；房主会带有皇冠图标和「房主」标识。",
+          "你自己会显示为「你」，方便区分当前身份。"
+        ],
+        "keywords": ["members", "online", "host", "成员", "在线", "房主"]
+      },
+      "change-nickname": {
+        "question": "可以修改昵称吗？",
+        "answer": [
+          "可以。点击右上角头像打开个人资料面板，选择「编辑资料」即可修改昵称，长度需为 2–20 个字符。",
+          "保存后会立即更新导航栏昵称和头像首字母，并提示「资料已更新」；取消编辑会恢复原昵称。"
+        ],
+        "keywords": ["nickname", "profile", "rename", "昵称", "修改"]
+      },
+      "data-privacy": {
+        "question": "我的数据是私密的吗？",
+        "answer": [
+          "你的游客身份、昵称和头像保存在浏览器本地存储中；房间成员、播放状态和聊天消息仅用于房间内的实时协作。",
+          "我们不会随意出售用户个人信息，更多说明请查看「隐私政策」页面。"
+        ],
+        "keywords": ["privacy", "data", "隐私", "数据", "安全"]
+      },
+      "stored-info": {
+        "question": "Reelunion 会存储哪些信息？",
+        "answer": [
+          "平台可能处理游客标识、昵称、头像标识、房间信息、视频链接、播放进度与聊天消息等提供服务所必需的信息。",
+          "完整说明请前往页脚的「隐私政策」页面查看《Reelunion 隐私政策》。"
+        ],
+        "keywords": ["storage", "localstorage", "信息", "存储", "隐私政策"]
+      },
+      "clear-local-data": {
+        "question": "如何删除我的本地数据？",
+        "answer": [
+          "可以通过浏览器设置清除本站点的本地存储数据，清除后游客身份与昵称将无法恢复。",
+          "下次访问时平台会重新生成一个新的游客身份。"
+        ],
+        "keywords": ["clear", "delete", "cache", "清除", "删除", "本地"]
+      },
+      "connection-lost": {
+        "question": "为什么连接会中断？之后会发生什么？",
+        "answer": [
+          "网络中断时，房间顶部会出现「连接已断开」提示条，并自动尝试重新连接；重连期间显示「正在重新连接…」。",
+          "恢复连接后房间成员、聊天和播放状态会自动刷新，并提示「连接已恢复」。多次重连失败时会显示「连接失败」，可以点击「重试」手动重试。"
+        ],
+        "keywords": ["offline", "reconnect", "network", "断线", "重连", "网络"]
+      },
+      "video-unavailable": {
+        "question": "为什么播放器显示「视频不可用」？",
+        "answer": [
+          "这通常表示视频链接无效、资源无法访问或格式不受支持。请检查链接是否为可直接访问的 MP4 / WebM 地址。",
+          "房主可以点击「重试」重新加载，或通过「更换视频」更换其他视频。"
+        ],
+        "keywords": ["unavailable", "error", "retry", "不可用", "错误", "重试"]
+      },
+      "stuck-loading": {
+        "question": "页面一直加载不出来怎么办？",
+        "answer": [
+          "请先确认网络连接正常，并检查输入的房间号是否正确（房间号通常为 5 位字母与数字组合）。",
+          "如果问题仍然存在，可以刷新页面重新进入房间；房间数据会按房间生命周期恢复。"
+        ],
+        "keywords": ["loading", "stuck", "slow", "卡住", "加载", "刷新"]
+      }
+    }
+  }
+}

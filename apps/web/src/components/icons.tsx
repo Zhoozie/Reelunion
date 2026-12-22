@@ -719,6 +719,25 @@ export function TrashIcon({ className, ...props }: IconProps) {
   );
 }
 
+export function EditIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4 20h4.2L19.6 8.6a2 2 0 0 0 0-2.8l-1.4-1.4a2 2 0 0 0-2.8 0L4 15.8V20Z" />
+      <path d="m13.8 6 4.2 4.2" />
+    </svg>
+  );
+}
+
 export function Rewind10Icon({ className, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...props}>
@@ -816,6 +835,26 @@ export function PictureInPictureIcon({ className, ...props }: IconProps) {
         strokeWidth="1.7"
       />
       <rect x="11.6" y="11.4" width="7.6" height="5.8" rx="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 语言切换（地球图标） */
+export function GlobeIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="12" cy="12" r="8.8" />
+      <path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.4 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.4-3.7-8.8S9.6 5.6 12 3.2Z" />
     </svg>
   );
 }

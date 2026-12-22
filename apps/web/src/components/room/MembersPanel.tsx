@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { getAvatarPalette } from '../../lib/identity';
 import type { RoomMember } from '../../lib/room';
 import { CrownIcon, UsersIcon } from '../icons';
@@ -9,17 +10,21 @@ interface MembersPanelProps {
 }
 
 export function MembersPanel({ members, currentUserId, maxMembers }: MembersPanelProps) {
+  const { t } = useTranslation();
+
   return (
     <section
       className="rounded-xl border border-white/[0.07] bg-[#0e1a2e]/90 p-2.5 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.9)] backdrop-blur-md"
-      aria-label="房间成员"
+      aria-label={t('room.members.aria')}
     >
       <div className="flex items-center gap-2">
         <UsersIcon className="h-4 w-4 text-gold-400" />
-        <h2 className="text-[13px] font-bold text-white">Members ({members.length})</h2>
+        <h2 className="text-[13px] font-bold text-white">
+          {t('room.members.title', { n: members.length })}
+        </h2>
         <span
           className="text-[11px] text-cream-500"
-          title={`当前成员 ${members.length} 人，上限 ${maxMembers} 人`}
+          title={t('room.members.limitTitle', { n: members.length, max: maxMembers })}
         >
           / {maxMembers}
         </span>
@@ -49,17 +54,21 @@ export function MembersPanel({ members, currentUserId, maxMembers }: MembersPane
                   }`}
                   aria-hidden="true"
                 />
-                <span className="sr-only">{online ? 'Online' : 'Offline'}</span>
+                <span className="sr-only">
+                  {online ? t('room.members.online') : t('room.members.offline')}
+                </span>
               </span>
 
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-1.5">
                   <span className="truncate text-xs font-semibold text-cream-100">
-                    {isSelf ? 'You' : member.nickname}
+                    {isSelf ? t('common.you') : member.nickname}
                   </span>
                   {isHost && <CrownIcon className="h-3.5 w-3.5 shrink-0 text-gold-300" />}
                 </p>
-                {isHost && <p className="mt-0.5 text-[10.5px] text-gold-300/90">Host</p>}
+                {isHost && (
+                  <p className="mt-0.5 text-[10.5px] text-gold-300/90">{t('common.host')}</p>
+                )}
               </div>
             </li>
           );

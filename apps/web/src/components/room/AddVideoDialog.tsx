@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatTime } from '../../lib/format';
 import {
   DEMO_VIDEO_META,
@@ -51,25 +52,48 @@ type ProbeView =
   | { status: 'ready'; meta: PreviewMeta }
   | { status: 'error'; message: string };
 
-const DEMO_PREVIEW: PreviewMeta = {
+const DEMO_PREVIEW: Omit<PreviewMeta, 'description'> = {
   isDemo: true,
   title: DEMO_VIDEO_META.title,
   format: 'MP4',
   duration: DEMO_VIDEO_META.duration,
   width: 1920,
   height: 1080,
-  description: 'A story of love, courage, and the power of family.',
 };
 
 const PROBE_DEBOUNCE_MS = 350;
 const PROBE_TIMEOUT_MS = 8000;
-const LOAD_FAILED_MESSAGE = '视频加载失败，请检查链接是否有效，或尝试其他视频来源。';
+const LOAD_FAILED_MESSAGE = 'room.addVideo.loadFailed';
 
 const SOURCE_OPTIONS = [
-  { key: 'url', label: 'Video URL', hint: 'MP4 / WebM', badge: 'Recommended', available: true },
-  { key: 'youtube', label: 'YouTube', hint: 'Official Player', badge: 'Coming Soon', available: false },
-  { key: 'hls', label: 'HLS Stream', hint: 'M3U8 Source', badge: 'Coming Soon', available: false },
-  { key: 'screen', label: 'Screen Sharing', hint: 'Share Your Screen', badge: 'Coming Soon', available: false },
+  {
+    key: 'url',
+    labelKey: 'room.addVideo.sources.url.label',
+    hintKey: 'room.addVideo.sources.url.hint',
+    badgeKey: 'room.addVideo.sources.url.badge',
+    available: true,
+  },
+  {
+    key: 'youtube',
+    labelKey: 'room.addVideo.sources.youtube.label',
+    hintKey: 'room.addVideo.sources.youtube.hint',
+    badgeKey: 'room.addVideo.sources.youtube.badge',
+    available: false,
+  },
+  {
+    key: 'hls',
+    labelKey: 'room.addVideo.sources.hls.label',
+    hintKey: 'room.addVideo.sources.hls.hint',
+    badgeKey: 'room.addVideo.sources.hls.badge',
+    available: false,
+  },
+  {
+    key: 'screen',
+    labelKey: 'room.addVideo.sources.screen.label',
+    hintKey: 'room.addVideo.sources.screen.hint',
+    badgeKey: 'room.addVideo.sources.screen.badge',
+    available: false,
+  },
 ] as const;
 
 function SourceIcon({ sourceKey }: { sourceKey: (typeof SOURCE_OPTIONS)[number]['key'] }) {
@@ -91,6 +115,11 @@ function StepTitle({ step, children }: { step: number; children: ReactNode }) {
 }
 
 export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialogProps) {
+  const { t } = useTranslation();
+  const demoPreview: PreviewMeta = {
+    ...DEMO_PREVIEW,
+    description: t('room.addVideo.demoDescription'),
+  };
   const [url, setUrl] = useState('');
   const [probeResult, setProbeResult] = useState<ProbeResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -116,7 +145,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
   if (!trimmedUrl || formatError) {
     probeView = { status: 'idle' };
   } else if (isDemoUrl) {
-    probeView = { status: 'ready', meta: DEMO_PREVIEW };
+    probeView = { status: 'ready', meta: demoPreview };
   } else if (probeResult && probeResult.url === trimmedUrl) {
     probeView =
       probeResult.status === 'ready'
@@ -169,7 +198,9 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
           duration,
           width: element.videoWidth,
           height: element.videoHeight,
-          description: `Direct video link from ${new URL(result.url).hostname}.`,
+          description: t('room.addVideo.directLinkDesc', {
+            hostname: new URL(result.url).hostname,
+          }),
         },
       });
     };
@@ -184,7 +215,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
       cancelled = true;
       cleanup();
     };
-  }, [trimmedUrl, isDemoUrl]);
+  }, [trimmedUrl, isDemoUrl, t]);
 
   const canAdd = probeView.status === 'ready' && !submitting;
 
@@ -218,7 +249,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
     >
       <button
         type="button"
-        aria-label="关闭弹窗"
+        aria-label={t('common.closeDialog')}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-black/70 backdrop-blur-sm"
       />
@@ -232,16 +263,16 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
             </span>
             <div className="min-w-0 flex-1">
               <h2 id="add-video-title" className="text-lg font-bold leading-tight text-white">
-                {isReplacing ? 'Change Video' : 'Add Video'}
+                {isReplacing ? t('room.addVideo.changeTitle') : t('room.addVideo.addTitle')}
               </h2>
               <p className="mt-0.5 text-[11.5px] text-cream-400">
-                Choose a video source for your room.
+                {t('room.addVideo.subtitle')}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="关闭"
+              aria-label={t('common.close')}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-cream-300 transition hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               <CloseIcon className="h-4 w-4" />
@@ -250,7 +281,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
 
           {/* 1. 选择来源 */}
           <div className="mt-3.5">
-            <StepTitle step={1}>Select Source</StepTitle>
+            <StepTitle step={1}>{t('room.addVideo.step1')}</StepTitle>
             <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {SOURCE_OPTIONS.map((option) => {
                 const selected = option.key === 'url';
@@ -260,7 +291,11 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                     type="button"
                     disabled={!option.available}
                     aria-pressed={selected}
-                    title={option.available ? option.label : 'Coming soon'}
+                    title={
+                      option.available
+                        ? t(option.labelKey)
+                        : t('room.addVideo.comingSoon')
+                    }
                     className={`relative flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
                       selected
                         ? 'border-gold-400/70 bg-gold-400/[0.08] shadow-[inset_0_0_0_1px_rgba(242,184,102,0.2)]'
@@ -276,12 +311,12 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                     <span
                       className={`mt-0.5 text-xs font-bold ${selected ? 'text-white' : 'text-cream-300'}`}
                     >
-                      {option.label}
+                      {t(option.labelKey)}
                     </span>
                     <span
                       className={`text-[10px] ${selected ? 'text-cream-400' : 'text-cream-500'}`}
                     >
-                      {option.hint}
+                      {t(option.hintKey)}
                     </span>
                     <span
                       className={`mt-0.5 rounded-full px-2 py-0.5 text-[9.5px] font-bold ${
@@ -290,7 +325,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                           : 'bg-white/[0.07] text-cream-400'
                       }`}
                     >
-                      {option.badge}
+                      {t(option.badgeKey)}
                     </span>
                   </button>
                 );
@@ -300,7 +335,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
 
           {/* 2. 输入视频地址 */}
           <div className="mt-3.5">
-            <StepTitle step={2}>Enter Video URL</StepTitle>
+            <StepTitle step={2}>{t('room.addVideo.step2')}</StepTitle>
             <div className="relative mt-2">
               <LinkIcon
                 className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${
@@ -337,19 +372,19 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                 className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#ffa48f]"
               >
                 <AlertIcon className="h-3.5 w-3.5 shrink-0" />
-                {fieldError}
+                {t(fieldError)}
               </p>
             ) : (
               <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p id="video-url-hint" className="text-[11px] text-cream-500">
-                  Enter a direct video URL that can be played in your browser.
+                  {t('room.addVideo.urlHint')}
                 </p>
                 <button
                   type="button"
                   onClick={handleUseDemo}
                   className="rounded text-[11px] font-medium text-gold-300/90 underline-offset-2 transition hover:text-gold-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                 >
-                  Try demo video (Frozen)
+                  {t('room.addVideo.tryDemo')}
                 </button>
               </div>
             )}
@@ -357,21 +392,21 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
 
           {/* 3. 预览并确认 */}
           <div className="mt-3.5">
-            <StepTitle step={3}>Preview &amp; Confirm</StepTitle>
+            <StepTitle step={3}>{t('room.addVideo.step3')}</StepTitle>
             <div className="mt-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
               {probeView.status === 'idle' && (
                 <div className="flex min-h-[68px] items-center justify-center gap-2 px-3 text-center text-[11.5px] text-cream-500">
                   <FilmIcon className="h-4 w-4 shrink-0" />
                   {formatError
-                    ? 'Enter a valid video URL to preview it here.'
-                    : 'Enter a video URL above to preview it here.'}
+                    ? t('room.addVideo.previewInvalid')
+                    : t('room.addVideo.previewPrompt')}
                 </div>
               )}
 
               {probeView.status === 'checking' && (
                 <div className="flex min-h-[68px] items-center justify-center gap-2 text-[11.5px] text-cream-400">
                   <Spinner className="h-4 w-4 animate-spin text-gold-300" />
-                  Checking video source…
+                  {t('room.addVideo.checking')}
                 </div>
               )}
 
@@ -381,7 +416,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                   className="flex min-h-[68px] items-center justify-center gap-2 px-3 text-center text-[11.5px] leading-relaxed text-[#ffa48f]"
                 >
                   <AlertIcon className="h-4 w-4 shrink-0" />
-                  {probeView.message}
+                  {t(probeView.message)}
                 </div>
               )}
 
@@ -393,7 +428,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3">
             <p className="flex items-center gap-1.5 text-[11px] text-cream-500">
               <InfoIcon className="h-3.5 w-3.5 shrink-0" />
-              Only the room host can add or replace videos.
+              {t('room.addVideo.hostOnlyHint')}
             </p>
             <div className="ml-auto flex items-center gap-2">
               <button
@@ -401,7 +436,7 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                 onClick={onClose}
                 className="h-9 rounded-lg border border-white/10 bg-white/[0.04] px-4 text-xs font-medium text-cream-100 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/50"
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
@@ -409,7 +444,11 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
                 className="inline-flex h-9 min-w-[108px] items-center justify-center gap-1.5 rounded-lg bg-linear-to-b from-gold-300 to-gold-500 px-4 text-xs font-bold text-[#231406] shadow-[0_8px_18px_-8px_rgba(242,184,102,0.7),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e1a2e] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:brightness-100 disabled:active:scale-100"
               >
                 {submitting && <Spinner className="h-3.5 w-3.5 animate-spin" />}
-                {submitting ? 'Adding…' : isReplacing ? 'Replace Video' : 'Add to Room'}
+                {submitting
+                  ? t('room.addVideo.adding')
+                  : isReplacing
+                    ? t('room.addVideo.replace')
+                    : t('room.addVideo.addToRoom')}
               </button>
             </div>
           </div>
@@ -421,8 +460,11 @@ export function AddVideoDialog({ isReplacing, onClose, onSubmit }: AddVideoDialo
 
 /** 预览卡片：海报缩略图 + 标题 + 格式 / 时长 / 分辨率 + 就绪状态 + 简介 */
 function PreviewCard({ meta }: { meta: PreviewMeta }) {
+  const { t } = useTranslation();
   const resolution =
-    meta.width > 0 && meta.height > 0 ? `${meta.width} × ${meta.height}` : 'Resolution unknown';
+    meta.width > 0 && meta.height > 0
+      ? `${meta.width} × ${meta.height}`
+      : t('room.addVideo.resolutionUnknown');
 
   return (
     <div className="flex items-center gap-3">
@@ -450,7 +492,7 @@ function PreviewCard({ meta }: { meta: PreviewMeta }) {
           <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-[#06251a]">
             <CheckIcon className="h-2.5 w-2.5" />
           </span>
-          Video is ready to add!
+          {t('room.addVideo.ready')}
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { PlaybackState, RoomVideo } from '../../lib/room';
 import type { StageStatus, SyncState } from './RoomStage';
 import { PlaybackControls } from './PlaybackControls';
@@ -89,6 +90,7 @@ export function VideoPlayer({
   onLoadedMetadata,
   onMediaStatus,
 }: VideoPlayerProps) {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const [audio, setAudio] = useState<AudioPrefs>(readAudioPrefs);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -98,11 +100,13 @@ export function VideoPlayer({
 
   const isDemo = Boolean(video?.isDemo);
   const playing = playback.status === 'playing';
+  // 元数据已加载后再次进入 loading 视为缓冲（保留视频画面），否则为首次加载
+  const buffering = status === 'loading' && mediaDuration > 0;
   const totalDuration = duration > 0 ? duration : mediaDuration;
   const pipSupported = Boolean(
     video && !isDemo && typeof document !== 'undefined' && document.pictureInPictureEnabled,
   );
-  const memberLabel = `${memberCount} ${memberCount === 1 ? 'member' : 'members'}`;
+  const memberLabel = t('room.player.members', { count: memberCount });
 
   // 监听全屏状态变化
   useEffect(() => {
@@ -218,29 +222,43 @@ export function VideoPlayer({
             onError={() => onMediaStatus('error')}
           />
 
-          {status === 'loading' && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/40">
-              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-4 py-2 text-xs text-cream-100 backdrop-blur">
-                <Spinner className="h-4 w-4 animate-spin text-gold-300" />
-                视频加载中…
+          {/* Video Loading：中央加载动画 + 视频名称 + Loading Video...（不显示错误信息） */}
+          {status === 'loading' && !buffering && (
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/55 px-6 text-center">
+              <Spinner className="h-9 w-9 animate-spin text-gold-300" />
+              <div className="min-w-0 max-w-[420px]">
+                <p className="truncate text-sm font-bold text-white">{video.title}</p>
+                <p className="mt-0.5 text-xs text-cream-300">{t('room.player.loadingVideo')}</p>
               </div>
             </div>
           )}
 
+          {/* Video Buffering：保留视频画面，仅显示中央小型加载动画 */}
+          {buffering && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/65 px-3.5 py-1.5 text-[11.5px] text-cream-100 backdrop-blur">
+                <Spinner className="h-3.5 w-3.5 animate-spin text-gold-300" />
+                {t('room.player.buffering')}
+              </div>
+            </div>
+          )}
+
+          {/* Video Load Failed：Video unavailable + 简短原因 + Retry + Change Video 入口 */}
           {status === 'error' && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 px-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-black/75 px-6 text-center">
               <AlertIcon className="h-8 w-8 text-[#ff9d8a]" />
-              <p className="max-w-[360px] text-sm font-semibold leading-relaxed text-white">
-                视频加载失败，请检查链接是否有效，或尝试其他视频来源。
+              <p className="text-sm font-bold text-white">{t('room.player.unavailable')}</p>
+              <p className="max-w-[360px] text-xs leading-relaxed text-cream-300">
+                {t('room.player.unavailableDesc')}
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-2">
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={onRetry}
                   className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gold-400/40 bg-gold-400/10 px-4 text-xs font-semibold text-gold-100 transition hover:bg-gold-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                 >
                   <SyncIcon className="h-3.5 w-3.5" />
-                  重试
+                  {t('common.retry')}
                 </button>
                 {isHost && (
                   <button
@@ -249,7 +267,7 @@ export function VideoPlayer({
                     className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.04] px-4 text-xs font-medium text-cream-100 transition hover:border-gold-400/40 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                   >
                     <FilmIcon className="h-3.5 w-3.5" />
-                    更换视频
+                    {t('room.player.changeVideo')}
                   </button>
                 )}
               </div>
@@ -266,16 +284,16 @@ export function VideoPlayer({
               <button
                 type="button"
                 onClick={onSync}
-                title="同步到最新播放进度"
+                title={t('room.player.syncToLatest')}
                 className="absolute left-3 top-3 inline-flex h-6 items-center gap-1.5 rounded-full border border-amber-400/35 bg-black/55 px-2.5 text-[10.5px] font-semibold text-amber-200 backdrop-blur transition hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                Out of sync · {memberLabel}
+                {t('room.player.outOfSync', { members: memberLabel })}
               </button>
             ) : (
               <span className="absolute left-3 top-3 inline-flex h-6 items-center gap-1.5 rounded-full border border-amber-400/35 bg-black/55 px-2.5 text-[10.5px] font-semibold text-amber-200 backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                Out of sync · {memberLabel}
+                {t('room.player.outOfSync', { members: memberLabel })}
               </span>
             )
           ) : (
@@ -295,7 +313,11 @@ export function VideoPlayer({
                       : 'bg-emerald-400'
                 }`}
               />
-              {syncState === 'failed' ? 'Load failed' : syncState === 'syncing' ? 'Syncing…' : 'In Sync'}
+              {syncState === 'failed'
+                ? t('room.player.loadFailed')
+                : syncState === 'syncing'
+                  ? t('room.player.syncing')
+                  : t('room.player.inSync')}
               {' · '}
               {memberLabel}
             </span>
@@ -304,8 +326,8 @@ export function VideoPlayer({
           <button
             type="button"
             disabled
-            aria-label="画质选择"
-            title="画质选择暂未开放（取决于视频源）"
+            aria-label={t('room.player.quality')}
+            title={t('room.player.qualityTitle')}
             className="absolute right-3 top-3 inline-flex h-6 cursor-not-allowed items-center gap-1 rounded-full border border-white/15 bg-black/45 px-2.5 text-[10.5px] font-semibold text-white/85 backdrop-blur"
           >
             1080p
@@ -320,8 +342,8 @@ export function VideoPlayer({
           type="button"
           onClick={onTogglePlay}
           disabled={!isHost}
-          aria-label="播放"
-          title={isHost ? '播放' : '仅房主可控制播放'}
+          aria-label={t('room.player.play')}
+          title={isHost ? t('room.player.play') : t('room.player.hostOnlyPlay')}
           className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.85),0_0_24px_-6px_rgba(242,184,102,0.35)] backdrop-blur-sm transition hover:scale-105 hover:border-gold-300/70 hover:bg-black/60 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100 disabled:hover:border-white/25 disabled:hover:bg-black/45 disabled:hover:text-white"
         >
           <PlayIcon className="ml-1 h-6 w-6" />
@@ -367,14 +389,16 @@ function WaitingState({
   isHost: boolean;
   onOpenAddVideo: () => void;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(90%_80%_at_50%_35%,#1b3055_0%,#0c1730_55%,#060b16_100%)] px-6 text-center">
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-400/30 bg-gold-400/10 text-gold-300">
         <FilmIcon className="h-7 w-7" />
       </div>
       <div>
-        <p className="text-base font-bold text-white">Waiting for a video</p>
-        <p className="mt-1 text-xs text-cream-400">等待房主添加视频，添加后将自动同步给所有成员</p>
+        <p className="text-base font-bold text-white">{t('room.player.waitingTitle')}</p>
+        <p className="mt-1 text-xs text-cream-400">{t('room.player.waitingDesc')}</p>
       </div>
       {isHost ? (
         <button
@@ -383,10 +407,10 @@ function WaitingState({
           className="mt-1 inline-flex h-10 items-center gap-2 rounded-xl bg-linear-to-r from-[#ffe1a6] via-[#f5bd68] to-[#e19b40] px-5 text-sm font-extrabold text-[#2a1806] shadow-[0_16px_34px_-14px_rgba(227,160,74,0.7),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 active:translate-y-0"
         >
           <PlusIcon className="h-4 w-4" />
-          Add Video
+          {t('room.player.addVideo')}
         </button>
       ) : (
-        <p className="text-[11px] text-cream-500">你可以在右侧聊天区与大家交流</p>
+        <p className="text-[11px] text-cream-500">{t('room.player.waitingMemberHint')}</p>
       )}
     </div>
   );

@@ -47,18 +47,14 @@ export function normalizeNickname(raw: string): string {
   return visible.replace(/\s+/g, ' ').trim();
 }
 
-/** 校验昵称，返回错误文案；合法时返回 null */
+/** 校验昵称，返回错误文案的 i18n key；合法时返回 null */
 export function validateNickname(raw: string): string | null {
   const nickname = normalizeNickname(raw);
   const length = Array.from(nickname).length;
 
-  if (length === 0) return '昵称不能为空';
-  if (length < NICKNAME_MIN_LENGTH) {
-    return `昵称至少需要 ${NICKNAME_MIN_LENGTH} 个字符`;
-  }
-  if (length > NICKNAME_MAX_LENGTH) {
-    return `昵称最多 ${NICKNAME_MAX_LENGTH} 个字符`;
-  }
+  if (length === 0) return 'validation.nicknameEmpty';
+  if (length < NICKNAME_MIN_LENGTH) return 'validation.nicknameTooShort';
+  if (length > NICKNAME_MAX_LENGTH) return 'validation.nicknameTooLong';
   return null;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppNavbar } from '../components/AppNavbar';
 import { CinemaBackdrop } from '../components/CinemaBackdrop';
 import { RoomPageHero } from '../components/RoomPageHero';
@@ -35,6 +36,7 @@ export function JoinRoomPage({
   onNavigateCreate,
   onNavigateJoin,
 }: JoinRoomPageProps) {
+  const { t } = useTranslation();
   const { joining, roomCode, joinError, setRoomCode, submitJoin, submitInviteLink } =
     useJoinRoom({ identity, onNotify });
 
@@ -43,8 +45,8 @@ export function JoinRoomPage({
   const [linkError, setLinkError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Join a Room · Reelunion';
-  }, []);
+    document.title = t('meta.joinRoom');
+  }, [t]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -90,9 +92,9 @@ export function JoinRoomPage({
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-[clamp(12px,2.5vh,32px)] pt-[clamp(76px,13vh,112px)]">
         {/* 页面标题区 */}
         <RoomPageHero
-          title="Join a Room"
-          tagline="The best movies are better together."
-          subtitle="输入房间号，与朋友一起享受电影时光。"
+          title={t('join.title')}
+          tagline={t('join.tagline')}
+          subtitle={t('join.subtitle')}
         />
 
         {/* 房间号输入区 */}
@@ -106,7 +108,7 @@ export function JoinRoomPage({
             className="flex items-center gap-2.5 text-sm font-semibold text-white"
           >
             <TicketIcon className="h-[18px] w-[18px] text-gold-400" />
-            Room Code
+            {t('join.roomCode')}
           </label>
 
           <div className="relative mt-2">
@@ -117,7 +119,7 @@ export function JoinRoomPage({
               type="text"
               value={roomCode}
               onChange={(event) => setRoomCode(event.target.value)}
-              placeholder="Enter room code (e.g. R8K2P)"
+              placeholder={t('join.roomCodePlaceholder')}
               maxLength={ROOM_CODE_LENGTH}
               autoComplete="off"
               autoCapitalize="characters"
@@ -136,7 +138,7 @@ export function JoinRoomPage({
               className="mt-2 flex items-center gap-1.5 text-xs text-[#ffa48f]"
             >
               <AlertIcon className="h-3.5 w-3.5 shrink-0" />
-              {joinError}
+              {t(joinError)}
             </p>
           )}
 
@@ -151,12 +153,12 @@ export function JoinRoomPage({
             ) : (
               <LoginIcon className="h-[18px] w-[18px]" />
             )}
-            {joining ? 'Joining…' : 'Join Room'}
+            {joining ? t('join.joining') : t('join.join')}
           </button>
 
           <div className="my-3 flex items-center gap-3">
             <span className="h-px flex-1 bg-white/[0.08]" />
-            <span className="text-[11px] text-cream-500">or</span>
+            <span className="text-[11px] text-cream-500">{t('join.or')}</span>
             <span className="h-px flex-1 bg-white/[0.08]" />
           </div>
 
@@ -170,7 +172,7 @@ export function JoinRoomPage({
               className="inline-flex h-9 items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 text-xs font-medium text-cream-100 transition hover:border-gold-400/40 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               <LinkIcon className="h-3.5 w-3.5 text-gold-300" />
-              Join via invitation link
+              {t('join.viaInviteLink')}
               <ChevronRightIcon
                 className={`h-3.5 w-3.5 text-cream-400 transition-transform duration-200 ${linkPanelOpen ? 'rotate-90' : ''}`}
               />
@@ -183,7 +185,7 @@ export function JoinRoomPage({
               className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3"
             >
               <label htmlFor="invite-link" className="sr-only">
-                邀请链接
+                {t('join.inviteLinkLabel')}
               </label>
               <div className="flex items-center gap-2">
                 <div className="relative min-w-0 flex-1">
@@ -197,7 +199,7 @@ export function JoinRoomPage({
                       if (linkError) setLinkError(null);
                     }}
                     onKeyDown={handleInviteKeyDown}
-                    placeholder="Paste link (e.g. https://reelunion.app/room/R8K2P)"
+                    placeholder={t('join.inviteLinkPlaceholder')}
                     autoComplete="off"
                     spellCheck={false}
                     aria-invalid={Boolean(linkError)}
@@ -211,7 +213,7 @@ export function JoinRoomPage({
                   disabled={joining}
                   className="h-9 shrink-0 rounded-lg bg-linear-to-b from-gold-300 to-gold-500 px-3.5 text-xs font-bold text-[#231406] shadow-[0_8px_18px_-8px_rgba(242,184,102,0.7),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-night-900 disabled:cursor-wait disabled:opacity-70"
                 >
-                  Use link
+                  {t('join.useLink')}
                 </button>
               </div>
               {linkError ? (
@@ -221,11 +223,11 @@ export function JoinRoomPage({
                   className="mt-2 flex items-center gap-1.5 text-[11px] text-[#ffa48f]"
                 >
                   <AlertIcon className="h-3.5 w-3.5 shrink-0" />
-                  {linkError}
+                  {t(linkError)}
                 </p>
               ) : (
                 <p id="invite-link-hint" className="mt-2 text-[11px] text-cream-500">
-                  粘贴好友分享的邀请链接，系统会自动识别其中的房间号并加入。
+                  {t('join.inviteLinkHint')}
                 </p>
               )}
             </div>
@@ -240,7 +242,7 @@ export function JoinRoomPage({
             className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-cream-400 transition hover:text-cream-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            Back to Home
+            {t('common.backToHome')}
           </button>
         </div>
       </main>
