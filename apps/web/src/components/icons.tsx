@@ -839,6 +839,132 @@ export function PictureInPictureIcon({ className, ...props }: IconProps) {
   );
 }
 
+/** 收起轨道：展开播放列表（列表图标） */
+export function ListMenuIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4 6.5h16M4 12h16M4 17.5h10" />
+    </svg>
+  );
+}
+
+/** 收起轨道：成员（双人剪影） */
+export function MembersIcon({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true" {...props}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M2.8 19.4c.5-3.4 2.9-5.3 6.2-5.3s5.7 1.9 6.2 5.3a.8.8 0 0 1-.8 1H3.6a.8.8 0 0 1-.8-1Z" />
+      <circle cx="16.8" cy="9.2" r="2.5" />
+      <path d="M15.5 14.5c2.8-.3 4.8 1.3 5.4 4.1a.7.7 0 0 1-.7.9h-2.4c-.2-1.8-.9-3.4-2.3-5Z" />
+    </svg>
+  );
+}
+
+/** 收起轨道：房间聊天（消息气泡 + 文本线） */
+export function MessageBubbleIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v7.5A2.5 2.5 0 0 1 19 17h-5.2L9 20.5V17H5a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 5 4.5Z" />
+      <path d="M7.5 9h9M7.5 12.5h6" />
+    </svg>
+  );
+}
+
+/** 向左箭头（收起左栏） */
+export function ChevronLeftIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="m15 6-6 6 6 6" />
+    </svg>
+  );
+}
+
+/** 播放列表标题图标 */
+export function PlaylistIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4 6.5h10M4 12h10M4 17.5h6" />
+      <path d="m16.5 9 4 3-4 3z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** 播放列表拖拽手柄（六点） */
+export function DragHandleIcon({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...props}>
+      <g fill="currentColor">
+        <circle cx="9" cy="6" r="1.3" />
+        <circle cx="15" cy="6" r="1.3" />
+        <circle cx="9" cy="12" r="1.3" />
+        <circle cx="15" cy="12" r="1.3" />
+        <circle cx="9" cy="18" r="1.3" />
+        <circle cx="15" cy="18" r="1.3" />
+      </g>
+    </svg>
+  );
+}
+
+/** 邀请成员（添加用户） */
+export function UserPlusIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="9.5" cy="8" r="3.2" />
+      <path d="M3.5 19.2c.6-3.1 2.9-4.7 6-4.7s5.4 1.6 6 4.7" />
+      <path d="M18.5 7.5v5M16 10h5" />
+    </svg>
+  );
+}
+
 /** 语言切换（地球图标） */
 export function GlobeIcon({ className, ...props }: IconProps) {
   return (

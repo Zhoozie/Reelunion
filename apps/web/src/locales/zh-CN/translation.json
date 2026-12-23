@@ -164,7 +164,15 @@
       "asideAria": "成员与聊天"
     },
     "footer": {
-      "tagline": "一起观影更美好"
+      "tagline": "一起观影更美好",
+      "brandLine": "Reelunion · 电影让我们相聚"
+    },
+    "rail": {
+      "showPlaylist": "展开播放列表",
+      "queuedCount": "{{n}} 部待播放",
+      "membersTip": "成员 · {{online}} 人在线",
+      "chatTip": "房间聊天",
+      "chatUnreadTip": "房间聊天 · {{n}} 条未读"
     },
     "leave": {
       "title": "退出房间？",
@@ -258,7 +266,8 @@
       "waitingHost": "等待房主添加视频",
       "hostOnlyChange": "仅房主可以更换视频",
       "changeVideoTitle": "更换当前视频",
-      "changeVideo": "更换视频"
+      "changeVideo": "更换视频",
+      "everyoneInSync": "所有成员已同步"
     },
     "playlist": {
       "aria": "播放列表",
@@ -274,12 +283,13 @@
       "emptyHost": "还没有视频，点击「添加视频」添加第一个视频",
       "emptyMember": "等待房主添加视频",
       "addedBy": "{{format}} · {{duration}} · 添加人：{{name}}",
+      "meta": "{{format}} · {{duration}}",
       "playing": "播放中",
       "queued": "排队中",
       "moreActionsAria": "{{title}} 更多操作",
       "moreActions": "更多操作",
       "moreActionsHostOnly": "仅房主可以管理播放列表",
-      "playThis": "播放此视频",
+      "doubleClickPlay": "双击播放此视频",
       "changeVideo": "更换视频",
       "remove": "移出列表"
     },
@@ -288,18 +298,49 @@
       "title": "成员（{{n}}）",
       "limitTitle": "当前成员 {{n}} 人，上限 {{max}} 人",
       "online": "在线",
-      "offline": "离线"
+      "offline": "离线",
+      "invite": "邀请成员"
+    },
+    "social": {
+      "title": "成员与互动",
+      "watching": "{{n}} 人正在观看",
+      "collapse": "收起成员与聊天",
+      "expand": "展开成员与聊天"
     },
     "chat": {
       "aria": "实时聊天",
-      "title": "聊天",
+      "title": "房间聊天",
       "logAria": "聊天消息",
       "emptyLine1": "还没有消息",
-      "emptyLine2": "和大家打个招呼吧",
+      "emptyLine2": "开始聊天吧",
       "inputLabel": "聊天消息",
       "placeholder": "说点什么…",
       "insertEmoji": "插入表情",
-      "send": "发送消息"
+      "emojiPickerAria": "表情选择器",
+      "emojiCategories": {
+        "smileys": "表情",
+        "people": "人物",
+        "nature": "自然",
+        "food": "食物",
+        "activities": "活动",
+        "symbols": "符号"
+      },
+      "send": "发送消息",
+      "loadEarlier": "加载更早消息",
+      "loadingEarlier": "正在加载…",
+      "newMessages": "{{n}} 条新消息",
+      "reconnecting": "正在重新连接聊天…",
+      "connectionLost": "连接已断开，聊天暂时不可用",
+      "messageSending": "发送中",
+      "messageFailed": "消息未发送",
+      "retry": "重试",
+      "system": {
+        "memberJoined": "{{name}} 加入了房间",
+        "memberLeft": "{{name}} 离开了房间",
+        "hostChanged": "{{name}} 成为房主",
+        "videoChanged": "视频切换为《{{title}}》",
+        "playbackSynced": "播放已同步"
+      }
     },
     "addVideo": {
       "addTitle": "添加视频",
@@ -960,16 +1001,16 @@
       "playlist-actions": {
         "question": "如何切换或移除播放列表中的视频？",
         "answer": [
-          "房主可以点击播放列表每一行右侧的 ⋮ 菜单，选择「播放此视频」「更换视频」或「移出列表」。",
-          "如果移出的是当前正在播放的视频，系统会自动切换到相邻的视频；没有剩余视频时会回到等待状态。"
+          "房主可以双击播放列表中的任意视频直接切换播放；也可以点击每一行右侧的 ⋮ 菜单，选择「更换视频」或「移出列表」。",
+          "当前播放的视频会以金色高亮并标记为「播放中」；如果移出的是当前正在播放的视频，系统会自动切换到相邻的视频；没有剩余视频时会回到等待状态。"
         ],
         "keywords": ["switch", "remove", "playlist", "切换", "移除"]
       },
       "collapse-playlist": {
         "question": "可以收起播放列表吗？",
         "answer": [
-          "可以。点击播放列表右上角的圆形按钮即可收起或展开。",
-          "收起后会保留播放列表标题、视频总数和当前播放视频名称，展开后显示完整队列；当前播放视频会以金色高亮并标记为「播放中」，其余视频显示「排队中」。"
+          "可以。点击播放列表右上角的圆形收起按钮，播放列表会收起为左侧图标轨道；点击轨道顶部的列表图标即可重新展开。",
+          "收起后会保留当前播放与待播缩略图、待播放数量和快捷添加按钮；展开后显示完整队列，当前播放视频会以金色高亮并标记为「播放中」，其余视频显示「排队中」。"
         ],
         "keywords": ["collapse", "fold", "折叠", "收起", "展开"]
       },
@@ -992,8 +1033,9 @@
       "send-chat": {
         "question": "如何发送聊天消息？",
         "answer": [
-          "在右侧「聊天」面板输入消息后按 Enter 或点击发送即可，每条消息最长 300 个字符。",
-          "输入框右侧的表情按钮可以快速插入表情；你的消息会以「你」显示，其他成员会看到你的昵称。"
+          "在右侧「聊天」面板输入消息后按 Enter 或点击发送即可；Shift + Enter 换行，每条消息最长 500 个字符。",
+          "输入框左侧的表情按钮可以打开分类表情选择器，支持连续插入 Emoji 或发送纯 Emoji 消息；你的消息会右对齐显示，其他成员会看到你的昵称。",
+          "成员加入、离开、房主变更、视频切换与播放同步等事件会以居中的系统消息展示，且不会计入未读消息。"
         ],
         "keywords": ["chat", "message", "emoji", "聊天", "消息", "表情"]
       },

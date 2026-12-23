@@ -164,7 +164,15 @@
       "asideAria": "Members and chat"
     },
     "footer": {
-      "tagline": "Better Together"
+      "tagline": "Better Together",
+      "brandLine": "Reelunion · Movies bring us together"
+    },
+    "rail": {
+      "showPlaylist": "Show Playlist",
+      "queuedCount": "{{n}} queued",
+      "membersTip": "Members · {{online}} Online",
+      "chatTip": "Room Chat",
+      "chatUnreadTip": "Room Chat · {{n}} Unread"
     },
     "leave": {
       "title": "Leave Room?",
@@ -258,7 +266,8 @@
       "waitingHost": "Waiting for the host to add a video",
       "hostOnlyChange": "Only the host can change the video",
       "changeVideoTitle": "Change current video",
-      "changeVideo": "Change Video"
+      "changeVideo": "Change Video",
+      "everyoneInSync": "Everyone is in sync"
     },
     "playlist": {
       "aria": "Playlist",
@@ -274,12 +283,13 @@
       "emptyHost": "No videos yet. Click Add Video to add the first one.",
       "emptyMember": "Waiting for the host to add a video",
       "addedBy": "{{format}} · {{duration}} · Added by {{name}}",
+      "meta": "{{format}} · {{duration}}",
       "playing": "Playing",
       "queued": "Queued",
       "moreActionsAria": "More actions for {{title}}",
       "moreActions": "More actions",
       "moreActionsHostOnly": "Only the host can manage the playlist",
-      "playThis": "Play this video",
+      "doubleClickPlay": "Double-click to play",
       "changeVideo": "Change Video",
       "remove": "Remove from list"
     },
@@ -288,18 +298,49 @@
       "title": "Members ({{n}})",
       "limitTitle": "{{n}} current members, limit {{max}}",
       "online": "Online",
-      "offline": "Offline"
+      "offline": "Offline",
+      "invite": "Invite Members"
+    },
+    "social": {
+      "title": "Members & Social",
+      "watching": "{{n}} watching",
+      "collapse": "Collapse members and chat",
+      "expand": "Expand members and chat"
     },
     "chat": {
       "aria": "Real-time chat",
-      "title": "Chat",
+      "title": "Room Chat",
       "logAria": "Chat messages",
       "emptyLine1": "No messages yet",
-      "emptyLine2": "Say hello to everyone",
+      "emptyLine2": "Start a conversation.",
       "inputLabel": "Chat message",
       "placeholder": "Say something...",
       "insertEmoji": "Insert emoji",
-      "send": "Send message"
+      "emojiPickerAria": "Emoji picker",
+      "emojiCategories": {
+        "smileys": "Smileys",
+        "people": "People",
+        "nature": "Nature",
+        "food": "Food",
+        "activities": "Activities",
+        "symbols": "Symbols"
+      },
+      "send": "Send message",
+      "loadEarlier": "Load earlier messages",
+      "loadingEarlier": "Loading...",
+      "newMessages": "{{n}} new messages",
+      "reconnecting": "Reconnecting to chat...",
+      "connectionLost": "Connection lost — chat is temporarily unavailable",
+      "messageSending": "Sending",
+      "messageFailed": "Message not sent",
+      "retry": "Retry",
+      "system": {
+        "memberJoined": "{{name}} joined the room.",
+        "memberLeft": "{{name}} left the room.",
+        "hostChanged": "{{name}} is now the host.",
+        "videoChanged": "Video changed to {{title}}.",
+        "playbackSynced": "Playback synchronized."
+      }
     },
     "addVideo": {
       "addTitle": "Add Video",
@@ -960,16 +1001,16 @@
       "playlist-actions": {
         "question": "How do I switch or remove a video in the playlist?",
         "answer": [
-          "The host can click the ⋮ menu on the right of each playlist row to play that video, change it, or remove it from the list.",
-          "If you remove the currently playing video, the system switches to an adjacent video automatically. With no videos left, the room returns to the waiting state."
+          "The host can double-click any video in the playlist to play it, or click the ⋮ menu on the right of each row to change or remove it.",
+          "The currently playing video is highlighted in gold and marked Playing. If you remove the currently playing video, the system switches to an adjacent video automatically. With no videos left, the room returns to the waiting state."
         ],
         "keywords": ["switch", "remove", "playlist", "menu", "切换", "移除"]
       },
       "collapse-playlist": {
         "question": "Can I collapse the playlist?",
         "answer": [
-          "Yes. Click the circular button at the top right of the playlist to collapse or expand it.",
-          "When collapsed, the playlist title, total video count, and current video name remain visible. When expanded, the full queue is shown; the current video is highlighted in gold and marked Playing, while others show Queued."
+          "Yes. Click the circular collapse button at the top right of the playlist to turn it into the icon rail on the left; click the list icon at the top of the rail to expand it again.",
+          "The collapsed rail keeps the current and upcoming thumbnails, queued count, and quick add button. When expanded, the full queue is shown; the current video is highlighted in gold and marked Playing, while others show Queued."
         ],
         "keywords": ["collapse", "fold", "playlist", "折叠", "收起", "展开"]
       },
@@ -992,8 +1033,9 @@
       "send-chat": {
         "question": "How do I send a chat message?",
         "answer": [
-          "Type a message in the Chat panel on the right and press Enter or click send. Each message can be up to 300 characters.",
-          "The emoji button on the right side of the input inserts an emoji quickly. Your messages appear as You, and other members see your nickname."
+          "Type a message in the Chat panel on the right and press Enter or click send. Press Shift + Enter for a new line. Each message can be up to 500 characters.",
+          "The emoji button on the left of the input opens a categorized emoji picker. You can insert multiple emojis or send emoji-only messages. Your messages are right-aligned, and other members see your nickname.",
+          "Events such as members joining or leaving, host changes, video changes, and playback sync appear as centered system messages and are not counted as unread."
         ],
         "keywords": ["chat", "message", "emoji", "聊天", "消息", "表情"]
       },

@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertIcon, ArrowLeftIcon, LogoutIcon, ReelIcon, Spinner, SyncIcon } from '../components/icons';
 import { AddVideoDialog } from '../components/room/AddVideoDialog';
-import { ChatPanel } from '../components/room/ChatPanel';
 import { ConnectionBanner } from '../components/room/ConnectionBanner';
 import { InviteDialog } from '../components/room/InviteDialog';
-import { MembersPanel } from '../components/room/MembersPanel';
+import { PlaylistRail } from '../components/room/PlaylistRail';
 import { RoomHeader } from '../components/room/RoomHeader';
+import { RoomSocialPanel } from '../components/room/RoomSocialPanel';
 import { RoomStage } from '../components/room/RoomStage';
+import { SocialRail } from '../components/room/SocialRail';
+import { VideoPlaylist } from '../components/room/VideoPlaylist';
 import { useConnectionStatus } from '../hooks/useConnectionStatus';
 import { useRoomSession } from '../hooks/useRoomSession';
 import type { RoomExitResult } from '../hooks/useRoomSession';
@@ -73,6 +75,12 @@ export function RoomPage({
   const [inviteOpen, setInviteOpen] = useState(false);
   const [clock, setClock] = useState(() => Date.now());
   const [mediaInfo, setMediaInfo] = useState({ key: '', duration: 0 });
+  // 左右侧栏独立收起状态：默认均展开，收起后变为图标轨道
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(false);
+  const [socialFocus, setSocialFocus] = useState<'members' | 'chat'>('members');
+  // 右侧收起时记录已读消息数，用于计算未读角标
+  const [readMessageCount, setReadMessageCount] = useState(0);
 
   const playback = room?.playback ?? null;
   const playbackStatus = playback?.status;
@@ -138,20 +146,48 @@ export function RoomPage({
     void session.closeRoom();
   };
 
+  // 右侧收起时统计未读：仅他人发送的非系统消息（PRD 4.11.5）
+  const unreadCount =
+    rightCollapsed && room
+      ? room.messages
+          .slice(readMessageCount)
+          .filter(
+            (message) => message.type !== 'system' && message.userId !== identity.userId,
+          ).length
+      : 0;
+
+  const handleCollapseRight = () => {
+    setReadMessageCount(room?.messages.length ?? 0);
+    setRightCollapsed(true);
+  };
+
+  const handleExpandRight = (focus: 'members' | 'chat') => {
+    setSocialFocus(focus);
+    setReadMessageCount(room?.messages.length ?? 0);
+    setRightCollapsed(false);
+  };
+
+  const gridColumnsClass =
+    leftCollapsed && rightCollapsed
+      ? 'lg:grid-cols-[68px_minmax(0,1fr)_68px]'
+      : leftCollapsed
+        ? 'lg:grid-cols-[68px_minmax(0,1fr)_240px] xl:grid-cols-[68px_minmax(0,1fr)_320px]'
+        : rightCollapsed
+          ? 'lg:grid-cols-[220px_minmax(0,1fr)_68px] xl:grid-cols-[280px_minmax(0,1fr)_68px]'
+          : 'lg:grid-cols-[220px_minmax(0,1fr)_240px] xl:grid-cols-[280px_minmax(0,1fr)_320px]';
+
   return (
-    <div className="relative flex min-h-svh flex-col overflow-x-clip bg-[radial-gradient(120%_90%_at_50%_0%,#12203a_0%,#0a1424_45%,#050a14_100%)]">
+    <div className="relative flex min-h-svh flex-col overflow-x-clip bg-[radial-gradient(120%_90%_at_50%_0%,#12203a_0%,#0a1424_45%,#050a14_100%)] lg:h-svh lg:overflow-hidden">
       <div aria-hidden="true" className="cinema-grain pointer-events-none fixed inset-0 z-0" />
 
       <RoomHeader
         room={room}
         roomCode={roomCode}
-        isHost={isHost}
         identity={identity}
         connectionStatus={connection.status}
         onNavigateHome={onNavigateHome}
         onRename={onRename}
         onRequestLeave={() => setLeaveConfirmOpen(true)}
-        onOpenInvite={() => setInviteOpen(true)}
         onNotify={onNotify}
       />
 
@@ -203,45 +239,92 @@ export function RoomPage({
       {phase === 'ready' && room && playback && (
         <>
           <main
-            className={`relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pb-0 sm:px-5 ${
-              connectionBannerStatus ? 'pt-2' : 'pt-[57px]'
+            className={`relative z-10 mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col px-4 pb-2 sm:px-5 lg:pb-0 2xl:max-w-[1680px] ${
+              connectionBannerStatus ? 'pt-2' : 'pt-[80px] lg:pt-[68px]'
             }`}
           >
-            <div className="grid flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_268px]">
-              <RoomStage
-                room={room}
-                currentUserId={identity.userId}
-                isHost={isHost}
-                currentTime={currentTime}
-                duration={sharedDuration}
-                onMediaDuration={(duration) =>
-                  setMediaInfo({ key: video?.url ?? '', duration })
-                }
-                onTogglePlay={handleTogglePlay}
-                onSeek={handleSeek}
-                onAddVideo={() => setVideoDialog({ mode: 'add' })}
-                onChangeVideo={() => setVideoDialog({ mode: 'replace' })}
-                onChangeVideoAt={(index) => setVideoDialog({ mode: 'replace', targetIndex: index })}
-                onPlayVideo={session.selectVideo}
-                onRemoveVideo={session.removeVideo}
-                onNotify={onNotify}
-              />
+            <div
+              className={`grid items-stretch gap-3 transition-[grid-template-columns] duration-[220ms] ease-in-out lg:h-full lg:min-h-0 lg:flex-1 ${gridColumnsClass}`}
+            >
+              {/* 左栏：播放列表 / 收起后的 Playlist 图标轨道 */}
+              {leftCollapsed ? (
+                <div className="order-2 flex min-h-0 flex-col items-center lg:order-1 lg:h-full">
+                  <PlaylistRail
+                    videos={room.videos}
+                    currentVideo={video}
+                    isHost={isHost}
+                    onExpand={() => setLeftCollapsed(false)}
+                    onAddVideo={() => setVideoDialog({ mode: 'add' })}
+                  />
+                </div>
+              ) : (
+                <div className="order-2 flex min-h-0 flex-col lg:order-1 lg:h-full">
+                  <VideoPlaylist
+                    videos={room.videos}
+                    currentVideo={video}
+                    isHost={isHost}
+                    onCollapse={() => setLeftCollapsed(true)}
+                    onAddVideo={() => setVideoDialog({ mode: 'add' })}
+                    onChangeVideoAt={(index) =>
+                      setVideoDialog({ mode: 'replace', targetIndex: index })
+                    }
+                    onPlayVideo={session.selectVideo}
+                    onRemoveVideo={session.removeVideo}
+                  />
+                </div>
+              )}
 
-              <aside className="flex min-h-0 flex-col gap-2.5" aria-label={t('room.page.asideAria')}>
-                <MembersPanel
-                  members={room.members}
+              {/* 中栏：播放器 + 当前视频信息卡 */}
+              <div className="order-1 flex min-w-0 flex-col lg:order-2 lg:h-full lg:min-h-0">
+                <RoomStage
+                  room={room}
                   currentUserId={identity.userId}
-                  maxMembers={room.maxMembers}
+                  isHost={isHost}
+                  currentTime={currentTime}
+                  duration={sharedDuration}
+                  onMediaDuration={(duration) =>
+                    setMediaInfo({ key: video?.url ?? '', duration })
+                  }
+                  onTogglePlay={handleTogglePlay}
+                  onSeek={handleSeek}
+                  onAddVideo={() => setVideoDialog({ mode: 'add' })}
+                  onChangeVideo={() => setVideoDialog({ mode: 'replace' })}
+                  onNotify={onNotify}
                 />
-                <ChatPanel
-                  messages={room.messages}
-                  currentUserId={identity.userId}
-                  onSend={session.sendMessage}
-                />
-              </aside>
+              </div>
+
+              {/* 右栏：Members & Social / 收起后的成员与聊天图标轨道 */}
+              {rightCollapsed ? (
+                <div className="order-3 flex min-h-0 flex-col items-center lg:order-3 lg:h-full">
+                  <SocialRail
+                    members={room.members}
+                    currentUserId={identity.userId}
+                    unreadCount={unreadCount}
+                    onExpandMembers={() => handleExpandRight('members')}
+                    onExpandChat={() => handleExpandRight('chat')}
+                  />
+                </div>
+              ) : (
+                <div className="order-3 flex min-h-0 flex-col lg:h-full">
+                  <RoomSocialPanel
+                    members={room.members}
+                    maxMembers={room.maxMembers}
+                    messages={room.messages}
+                    currentUserId={identity.userId}
+                    currentUserNickname={identity.nickname}
+                    currentUserAvatar={identity.avatar.text}
+                    connectionStatus={connection.status}
+                    focusChat={socialFocus === 'chat'}
+                    onCollapse={handleCollapseRight}
+                    onInvite={() => setInviteOpen(true)}
+                    onSend={session.sendMessage}
+                  />
+                </div>
+              )}
             </div>
           </main>
 
+          <RoomCinemaSeats />
           <RoomFooter />
         </>
       )}
@@ -269,26 +352,46 @@ export function RoomPage({
   );
 }
 
-/** 房间页底部氛围条：Better Together */
+/** 房间页底部影院座椅氛围（纯装饰，位于内容与页脚之后） */
+function RoomCinemaSeats() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[112px] overflow-hidden sm:h-[132px] xl:h-[148px]"
+    >
+      <div className="absolute inset-x-0 bottom-0 h-[104px] bg-[radial-gradient(80%_100%_at_50%_100%,rgba(107,22,33,0.72)_0%,rgba(42,10,18,0.5)_55%,rgba(4,7,15,0)_100%)] sm:h-[124px] xl:h-[140px]" />
+      <div className="absolute inset-x-[-3%] bottom-[-24px] flex gap-1.5 px-1 sm:bottom-[-28px] sm:gap-2.5 xl:bottom-[-32px]">
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
+          <div
+            key={index}
+            className="h-[94px] flex-1 rounded-t-[46%] border-t border-[#ff9d8f]/10 bg-linear-to-b from-[#7b1c29] via-[#4c111b] to-[#24080f] shadow-[inset_0_10px_22px_rgba(255,150,150,0.1),0_-10px_24px_rgba(0,0,0,0.55)] sm:h-[112px] xl:h-[128px]"
+          />
+        ))}
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-7 bg-linear-to-t from-[#04070f] via-[#04070f]/70 to-transparent" />
+    </div>
+  );
+}
+
+/** 房间页底部品牌条：REELUNION · MOVIES BRING US TOGETHER */
 function RoomFooter() {
   const { t } = useTranslation();
 
   return (
-    <footer className="relative z-10 mt-auto flex h-7 shrink-0 items-center justify-center overflow-hidden px-4">
-      <ReelIcon
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-3 left-3 h-14 w-14 text-gold-200/[0.07] sm:left-5"
-      />
+    <footer className="relative z-10 mt-auto flex h-10 shrink-0 items-center justify-center gap-3 px-4">
       <span
         aria-hidden="true"
-        className="h-px w-16 bg-linear-to-r from-transparent to-gold-400/45 sm:w-24"
+        className="h-px w-12 bg-linear-to-r from-transparent to-gold-400/50 sm:w-24"
       />
-      <span className="mx-3 font-serif text-[13px] italic tracking-wide text-gold-300/90">
-        {t('room.footer.tagline')}
+      <span className="flex items-center gap-2">
+        <ReelIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-400" />
+        <span className="text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-cream-200 sm:text-[11px]">
+          {t('room.footer.brandLine')}
+        </span>
       </span>
       <span
         aria-hidden="true"
-        className="h-px w-16 bg-linear-to-l from-transparent to-gold-400/45 sm:w-24"
+        className="h-px w-12 bg-linear-to-l from-transparent to-gold-400/50 sm:w-24"
       />
     </footer>
   );

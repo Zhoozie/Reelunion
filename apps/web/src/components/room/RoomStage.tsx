@@ -4,9 +4,8 @@ import type { ToastType } from '../../hooks/useToast';
 import type { RoomSummary } from '../../lib/room';
 import { VideoInfo } from './VideoInfo';
 import { VideoPlayer } from './VideoPlayer';
-import { VideoPlaylist } from './VideoPlaylist';
 
-/** 左侧内容区的房间状态：未添加视频 / 视频加载中 / 可播放 / 加载失败 */
+/** 中间内容区的房间状态：未添加视频 / 视频加载中 / 可播放 / 加载失败 */
 export type StageStatus = 'waiting' | 'loading' | 'ready' | 'error';
 
 /** 播放同步状态：未开始 / 同步中 / 已同步 / 进度偏移 / 加载失败 */
@@ -27,12 +26,6 @@ interface RoomStageProps {
   onAddVideo: () => void;
   /** 打开「更换视频」弹窗（替换当前视频） */
   onChangeVideo: () => void;
-  /** 打开「更换视频」弹窗（替换播放列表中指定视频） */
-  onChangeVideoAt: (index: number) => void;
-  /** 切换播放列表中指定视频 */
-  onPlayVideo: (index: number) => void;
-  /** 移除播放列表中指定视频 */
-  onRemoveVideo: (index: number) => void;
   onNotify: (type: ToastType, message: string) => void;
 }
 
@@ -51,8 +44,8 @@ interface DriftState {
 const DRIFT_THRESHOLD_SECONDS = 2;
 
 /**
- * 观影房间左侧内容区域：作为一个整体组件跟随房间状态切换
- * （等待添加视频 / 加载中 / 可播放 / 加载失败），顶部导航与右侧成员聊天保持固定。
+ * 观影房间中间内容区域：播放器与当前视频信息卡跟随房间状态切换
+ * （等待添加视频 / 加载中 / 可播放 / 加载失败），左右两栏保持固定。
  */
 export function RoomStage({
   room,
@@ -65,9 +58,6 @@ export function RoomStage({
   onSeek,
   onAddVideo,
   onChangeVideo,
-  onChangeVideoAt,
-  onPlayVideo,
-  onRemoveVideo,
   onNotify,
 }: RoomStageProps) {
   const { t } = useTranslation();
@@ -107,7 +97,6 @@ export function RoomStage({
             ? 'drift'
             : 'synced';
 
-  const onlineCount = room.members.filter((member) => member.status === 'online').length;
   const addedByName = video
     ? video.addedBy === currentUserId
       ? t('common.you')
@@ -244,7 +233,7 @@ export function RoomStage({
 
   return (
     <section
-      className="flex min-w-0 flex-col gap-1"
+      className="flex min-w-0 flex-col gap-3 lg:h-full lg:min-h-0"
       aria-label={t('room.stage.aria')}
       data-stage-status={status}
       data-sync-state={syncState}
@@ -257,13 +246,10 @@ export function RoomStage({
         mediaDuration={isDemo ? 0 : activeMedia.duration}
         mediaKey={mediaKey}
         status={status}
-        syncState={syncState}
-        memberCount={onlineCount}
         isHost={isHost}
         videoRef={videoRef}
         onTogglePlay={handleTogglePlay}
         onSeek={handleSeek}
-        onSync={handleSync}
         onRetry={handleRetry}
         onAddVideo={onAddVideo}
         onChangeVideo={onChangeVideo}
@@ -278,17 +264,6 @@ export function RoomStage({
         isHost={isHost}
         onSync={handleSync}
         onChangeVideo={onChangeVideo}
-      />
-      <VideoPlaylist
-        videos={room.videos}
-        currentVideo={video}
-        members={room.members}
-        currentUserId={currentUserId}
-        isHost={isHost}
-        onAddVideo={onAddVideo}
-        onChangeVideoAt={onChangeVideoAt}
-        onPlayVideo={onPlayVideo}
-        onRemoveVideo={onRemoveVideo}
       />
     </section>
   );

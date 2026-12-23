@@ -45,13 +45,21 @@ export function formatShortDuration(totalSeconds: number): string {
   return `${minutes}:${pad(seconds)}`;
 }
 
-/** 聊天消息时间：HH:MM（24 小时制） */
+/** 聊天消息时间：当天 HH:mm，跨日期 MM/DD HH:mm（24 小时制，本地时区） */
 export function formatMessageTime(isoTime: string): string {
   const date = new Date(isoTime);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleTimeString(i18n.language === 'en-US' ? 'en-US' : 'zh-CN', {
+  const time = date.toLocaleTimeString(i18n.language === 'en-US' ? 'en-US' : 'zh-CN', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
   });
+  const now = new Date();
+  const sameDay =
+    date.getFullYear() === now.getFullYear() &&
+    date.getMonth() === now.getMonth() &&
+    date.getDate() === now.getDate();
+  if (sameDay) return time;
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${time}`;
 }

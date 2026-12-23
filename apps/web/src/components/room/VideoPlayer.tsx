@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PlaybackState, RoomVideo } from '../../lib/room';
-import type { StageStatus, SyncState } from './RoomStage';
+import type { StageStatus } from './RoomStage';
 import { PlaybackControls } from './PlaybackControls';
 import type { FitMode } from './PlaybackControls';
 import {
   AlertIcon,
-  ChevronDownIcon,
   FilmIcon,
   PlayIcon,
   PlusIcon,
@@ -25,14 +24,10 @@ interface VideoPlayerProps {
   mediaDuration: number;
   mediaKey: string;
   status: StageStatus;
-  syncState: SyncState;
-  /** 在线成员数，用于左上角同步状态展示 */
-  memberCount: number;
   isHost: boolean;
   videoRef: RefObject<HTMLVideoElement | null>;
   onTogglePlay: () => void;
   onSeek: (value: number) => void;
-  onSync: () => void;
   onRetry: () => void;
   /** 添加新视频（追加到视频列表） */
   onAddVideo: () => void;
@@ -66,7 +61,7 @@ function readAudioPrefs(): AudioPrefs {
 }
 
 /**
- * 视频播放器：视频画面（含等待 / 加载 / 错误状态）、同步状态与画质入口、
+ * 视频播放器：视频画面（含等待 / 加载 / 错误状态）、右上角画质入口、
  * 中央播放按钮，以及底部 PlaybackControls 控制栏。
  */
 export function VideoPlayer({
@@ -77,13 +72,10 @@ export function VideoPlayer({
   mediaDuration,
   mediaKey,
   status,
-  syncState,
-  memberCount,
   isHost,
   videoRef,
   onTogglePlay,
   onSeek,
-  onSync,
   onRetry,
   onAddVideo,
   onChangeVideo,
@@ -106,7 +98,6 @@ export function VideoPlayer({
   const pipSupported = Boolean(
     video && !isDemo && typeof document !== 'undefined' && document.pictureInPictureEnabled,
   );
-  const memberLabel = t('room.player.members', { count: memberCount });
 
   // 监听全屏状态变化
   useEffect(() => {
@@ -197,7 +188,7 @@ export function VideoPlayer({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/[0.08] bg-black/70 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] lg:aspect-[2.6/1]"
+      className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-black/70 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] lg:aspect-auto lg:min-h-0 lg:flex-1"
     >
       {/* 视频画面：按房间状态切换 */}
       {status === 'waiting' || video === null ? (
@@ -276,64 +267,17 @@ export function VideoPlayer({
         </>
       )}
 
-      {/* 左上角同步状态 + 右上角画质入口（画质选择 V0.1 暂不实现） */}
+      {/* 右上角画质入口（画质选择 V0.1 暂不实现） */}
       {video !== null && status !== 'waiting' && (
-        <>
-          {syncState === 'drift' ? (
-            isHost ? (
-              <button
-                type="button"
-                onClick={onSync}
-                title={t('room.player.syncToLatest')}
-                className="absolute left-3 top-3 inline-flex h-6 items-center gap-1.5 rounded-full border border-amber-400/35 bg-black/55 px-2.5 text-[10.5px] font-semibold text-amber-200 backdrop-blur transition hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                {t('room.player.outOfSync', { members: memberLabel })}
-              </button>
-            ) : (
-              <span className="absolute left-3 top-3 inline-flex h-6 items-center gap-1.5 rounded-full border border-amber-400/35 bg-black/55 px-2.5 text-[10.5px] font-semibold text-amber-200 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                {t('room.player.outOfSync', { members: memberLabel })}
-              </span>
-            )
-          ) : (
-            <span
-              className={`absolute left-3 top-3 inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-[10.5px] font-semibold backdrop-blur ${
-                syncState === 'failed'
-                  ? 'border-[#ff7a6b]/30 bg-black/50 text-[#ff9d8f]'
-                  : 'border-emerald-400/20 bg-black/45 text-white/90'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  syncState === 'failed'
-                    ? 'bg-[#ff7a6b]'
-                    : syncState === 'syncing'
-                      ? 'animate-pulse bg-gold-300'
-                      : 'bg-emerald-400'
-                }`}
-              />
-              {syncState === 'failed'
-                ? t('room.player.loadFailed')
-                : syncState === 'syncing'
-                  ? t('room.player.syncing')
-                  : t('room.player.inSync')}
-              {' · '}
-              {memberLabel}
-            </span>
-          )}
-
-          <button
-            type="button"
-            disabled
-            aria-label={t('room.player.quality')}
-            title={t('room.player.qualityTitle')}
-            className="absolute right-3 top-3 inline-flex h-6 cursor-not-allowed items-center gap-1 rounded-full border border-white/15 bg-black/45 px-2.5 text-[10.5px] font-semibold text-white/85 backdrop-blur"
-          >
-            1080p
-            <ChevronDownIcon className="h-3 w-3 opacity-70" />
-          </button>
-        </>
+        <button
+          type="button"
+          disabled
+          aria-label={t('room.player.quality')}
+          title={t('room.player.qualityTitle')}
+          className="absolute right-3 top-3 inline-flex h-6 cursor-not-allowed items-center rounded-md border border-white/15 bg-black/50 px-2 text-[10.5px] font-bold tracking-[0.06em] text-white/90 backdrop-blur"
+        >
+          HD
+        </button>
       )}
 
       {/* 中央播放按钮：暂停且视频可播放时展示 */}

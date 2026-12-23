@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { connectRoomSocket, disconnectRoomSocket } from '../lib/backend';
 import {
   CHAT_MESSAGE_MAX_LENGTH,
-  ROOM_STORAGE_KEY,
   RoomError,
   addRoomVideo,
   closeRoom,
@@ -99,15 +99,67 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
     }
   }, [roomCode]);
 
-  // 跨标签页同步：房主转移、房主关闭或房间过期时更新当前页面
+  // 实时同步：通过 Socket.IO 接收成员、播放列表、播放状态、聊天与房间关闭事件
+  const activeRoomId = room?.roomId ?? null;
   useEffect(() => {
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key !== ROOM_STORAGE_KEY) return;
-      void refresh();
+    if (phase !== 'ready' || !activeRoomId) return;
+    let cancelled = false;
+    let refreshTimer: number | null = null;
+
+    const scheduleRefresh = () => {
+      if (cancelled || refreshTimer !== null) return;
+      refreshTimer = window.setTimeout(() => {
+        refreshTimer = null;
+        void refresh();
+      }, 60);
     };
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, [refresh]);
+
+    const handleRoomClosed = () => {
+      if (cancelled) return;
+      setRoom(null);
+      setErrorMessage('room.errors.ROOM_CLOSED');
+      setPhase('error');
+    };
+
+    const setup = async () => {
+      try {
+        const socket = await connectRoomSocket(roomCode);
+        if (cancelled) {
+          disconnectRoomSocket();
+          return;
+        }
+        const syncEvents = [
+          'room:state:sync',
+          'room:member:joined',
+          'room:member:left',
+          'room:member:updated',
+          'room:presence',
+          'playback:state',
+          'playlist:item:added',
+          'playlist:item:removed',
+          'playlist:item:updated',
+          'playlist:reordered',
+          'playlist:current:changed',
+          'chat:message',
+          'connection:reconnected',
+        ];
+        syncEvents.forEach((eventName) => socket.on(eventName, scheduleRefresh));
+        socket.on('room:closed', handleRoomClosed);
+        socket.on('room:error', (payload: { code?: string }) => {
+          if (payload?.code === 'ROOM_CLOSED') handleRoomClosed();
+        });
+      } catch {
+        // Socket 连接失败不阻塞房间显示；REST 刷新与自动重连仍可恢复
+      }
+    };
+
+    void setup();
+    return () => {
+      cancelled = true;
+      if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+      disconnectRoomSocket();
+    };
+  }, [roomCode, phase, activeRoomId, refresh]);
 
   const runRoomAction = useCallback(
     async (action: () => Promise<RoomSummary>, fallbackKey: string) => {
@@ -230,7 +282,7 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
 
   /** 发送聊天消息；成功返回 true，失败保留输入内容并提示 */
   const sendMessage = useCallback(
-    async (text: string): Promise<boolean> => {
+    async (text: string, clientMessageId?: string): Promise<boolean> => {
       try {
         const updated = await sendChatMessage({
           roomCode,
@@ -240,6 +292,7 @@ export function useRoomSession({ roomCode, identity, onNotify, onExited }: UseRo
             avatarText: identity.avatar.text,
           },
           text,
+          clientMessageId,
         });
         setRoom(updated);
         return true;
